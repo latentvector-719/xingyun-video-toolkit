@@ -2,6 +2,14 @@
 
 一套基于 Python + OpenCV + Pillow + FFmpeg 的 **Video-as-Code（代码即视频工程）** 开源工具库与渲染基础引擎，由星雲小工坊在实际视频制作项目中持续沉淀与迭代。
 
+## 🎬 按视频期数找同款特效（Showcases）
+
+如果你在星雲小工坊发布的某期视频中看到了喜欢的片尾、转场、预告片或字幕动效，可直接按期进入对应目录查看效果清单并获取脱敏可复现脚本（总览见 [`showcases/README.md`](showcases/README.md)）：
+
+| 发布日期 | 视频企划 | 特效导览与脚本目录 | 本期特色效果 |
+| :---: | :--- | :--- | :--- |
+| **2026-12-22** | **2026 生日祝福特别企划** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md) | 星海五段式片尾报幕（已上线）、复古老放映机/胶片转场（已上线）；暖调光影转场 / 30s 悬念预告片 / 场景化歌词字幕（陆续脱敏上线中） |
+
 ## 核心能力
 
 - **分段增量多核渲染引擎（`tools/lib/incremental.py`）**
@@ -13,8 +21,8 @@
   - `media.py`：零 `ffprobe` 视频元数据探测、FFmpeg 快寻抽帧、立体声读写、径向暗角遮罩；
   - `fonts.py`：跨平台字体目录探测（Windows / WSL / Linux + `tools/fonts/`）、逐字缺字防豆腐块回退、纵向渐变艺术字渲染；
   - `compositing.py` & `cover_wall.py`：常用缓动曲线、外发光 Sprite 合成、透明 Logo 紧致裁切、星尘发光粒子与专辑封面墙动态背景。
-- **项目级精品特效模板库（`templates/`）**
-  - `end_credits_starlight.py`：五段式星海片尾报幕通用模板（献词 + 宽平顶高亮滚动名单 + 艺术字星海旋聚 + 压轴寄语 + 厂牌落版），支持 `--init-config` 导出 JSON 配置自由替换文案与名单，零外部素材亦可直接出片。
+- **按期收录的作品特效目录（`showcases/`）**
+  - 按视频发布日期与期数组织（如 `showcases/2026-12-22-birthday-special/`），每期附带导览 `README.md` 与该期独有的脱敏参数化脚本，方便观众直达同款效果。
 - **开箱即用的通用 CLI 工具（`tools/`）**
   - `init_project.py`：一键初始化标准 Video-as-Code 项目目录骨架与多核增量脚本模板；
   - `inspect_video.py`：输出紧凑 JSON 视频规格 + 生成带时间戳水印的 `cols×rows` 审片拼图（Contact Sheet）；

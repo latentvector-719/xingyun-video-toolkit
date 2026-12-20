@@ -2,6 +2,12 @@
 
 本项目采用语义化版本（Semantic Versioning），随星雲小工坊的视频项目实战持续沉淀与发布通用渲染工具。
 
+## [v1.2.0] - 2026-12-20
+
+### Added & Changed
+- 新增按视频发布期数组织的 [`showcases/`](showcases/README.md) 作品同款特效导航目录，并在首页 `README.md` 新增「🎬 按视频期数找同款特效」索引表，方便观众按期直达同款脚本。
+- 创建首期作品目录 [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md)（2026 生日祝福特别企划，预计 2026-12-22 发布），将 `end_credits_starlight.py` 归位至本期目录并附带完整的本期效果导览清单。
+
 ## [v1.1.0] - 2026-12-20
 
 ### Added

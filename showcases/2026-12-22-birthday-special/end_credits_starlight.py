@@ -11,13 +11,13 @@
 
 用法：
   # 1. 零外部素材直接试跑 2 核草稿版（~2 秒出片）
-  .venv/bin/python templates/end_credits_starlight.py --draft --workers 2 -o /tmp/credits_demo.mp4
+  .venv/bin/python showcases/2026-12-22-birthday-special/end_credits_starlight.py --draft --workers 2 -o /tmp/credits_demo.mp4
 
   # 2. 导出一份 JSON 配置文件并按需修改你的名单、标题与文案
-  .venv/bin/python templates/end_credits_starlight.py --init-config my_credits.json
+  .venv/bin/python showcases/2026-12-22-birthday-special/end_credits_starlight.py --init-config my_credits.json
 
   # 3. 使用自定义配置 + 可选背景音乐 / 封面墙图片目录 / Logo 渲染正式 1080p 或 4K60fps
-  .venv/bin/python templates/end_credits_starlight.py --config my_credits.json --audio bgm.wav --bg-covers covers/ --logo logo.png -o credits.mp4
+  .venv/bin/python showcases/2026-12-22-birthday-special/end_credits_starlight.py --config my_credits.json --audio bgm.wav --bg-covers covers/ --logo logo.png -o credits.mp4
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ from typing import Any
 import numpy as np
 
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
-_TOOLS_DIR = os.path.join(os.path.dirname(_THIS_DIR), "tools")
+_TOOLS_DIR = os.path.join(os.path.dirname(os.path.dirname(_THIS_DIR)), "tools")
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 
