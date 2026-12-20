@@ -6,6 +6,7 @@ import math
 import os
 from typing import Sequence
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -32,6 +33,12 @@ def _detect_system_font_dirs() -> list[str]:
 SYSTEM_FONT_DIRS = _detect_system_font_dirs()
 FONT_DIR = SYSTEM_FONT_DIRS[0] if SYSTEM_FONT_DIRS else BUNDLED_FONT_DIR
 FONT_BRUSH = os.path.join(BUNDLED_FONT_DIR, "MaShanZheng-Regular.ttf")
+FONT_WENKAI = os.path.join(BUNDLED_FONT_DIR, "LXGWWenKai-Regular.ttf")
+FONT_YOZAI = os.path.join(BUNDLED_FONT_DIR, "Yozai-Regular.ttf")
+FONT_SERIF_LIGHT = os.path.join(BUNDLED_FONT_DIR, "SourceHanSerifSC-Light.otf")
+BUNDLED_BRUSH_FALLBACKS: tuple[str, ...] = tuple(
+    p for p in (FONT_WENKAI, FONT_YOZAI, FONT_SERIF_LIGHT) if os.path.isfile(p)
+)
 
 
 def pick_font(candidates: Sequence[str], fallback: str = FONT_BRUSH) -> str:
@@ -62,7 +69,7 @@ FONT_REG = pick_system_font(
     FONT_BRUSH,
 )
 FONT_BOLD = pick_system_font(
-    ["msyhbd.ttc", "simhei.ttf", "SmileySans-Oblique.ttf", "ZCOOLQingKeHuangYou-Regular.ttf", "LXGWWenKai-Regular.ttf"],
+    ["msyhbd.ttc", "simhei.ttf", "NotoSansCJK-Bold.ttc", "SourceHanSansSC-Bold.otf", "LXGWWenKai-Regular.ttf", "ZCOOLQingKeHuangYou-Regular.ttf"],
     FONT_REG,
 )
 FONT_THIN = pick_system_font(
@@ -96,19 +103,22 @@ def get_font(path: str, size: int) -> ImageFont.FreeTypeFont:
 
 
 def has_glyph(path: str, ch: str) -> bool:
-    """检测指定字体是否包含某字符字形（排除 .notdef 豆腐块）。"""
+    """检测指定字体是否包含某字符字形（排除 .notdef 豆腐块，捕获异常字体报错）。"""
     if ch.isspace():
         return True
     k = (path, ch)
     if k in _glyph_cache:
         return _glyph_cache[k]
-    f = get_font(path, 64)
-    m = f.getmask(ch)
-    ok = m.getbbox() is not None
-    if ok:
-        nd = f.getmask("\uffff")
-        if nd.size == m.size and bytes(nd) == bytes(m):
-            ok = False
+    try:
+        f = get_font(path, 64)
+        m = f.getmask(ch)
+        ok = m.getbbox() is not None
+        if ok:
+            nd = f.getmask("\uffff")
+            if nd.size == m.size and bytes(nd) == bytes(m):
+                ok = False
+    except OSError:
+        ok = False
     _glyph_cache[k] = ok
     return ok
 
@@ -129,16 +139,45 @@ def font_for_char(path: str, ch: str, ctx: str = "", fallbacks: Sequence[str] | 
     return path
 
 
+def shear_rgba_italic(img: Image.Image, angle_deg: float = 12.0) -> Image.Image:
+    """对透明 RGBA 字形图做无痕水平错切（顶向右倾、底不动），预乘 Alpha + 三次插值防黑边与裁切。"""
+    if abs(angle_deg) < 0.05:
+        return img
+    k = math.tan(math.radians(angle_deg))
+    w, h = img.size
+    extra = int(math.ceil(abs(k) * h)) + 6
+    new_w = w + extra
+    dx = -k * h - 2.0 if k > 0 else -2.0
+    arr = np.asarray(img.convert("RGBA"), dtype=np.float32)
+    a = arr[..., 3:4] / 255.0
+    pm = arr[..., :3] * a
+    M = np.array([[1.0, -k, -dx], [0.0, 1.0, 0.0]], dtype=np.float32)
+    w_pm = cv2.warpAffine(
+        pm, M, (new_w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0)
+    )
+    w_a = cv2.warpAffine(
+        a[..., 0], M, (new_w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=0.0
+    )
+    w_a = np.clip(w_a, 0.0, 1.0)
+    out = np.zeros((h, new_w, 4), dtype=np.uint8)
+    out[..., :3] = np.clip(w_pm / np.maximum(w_a[..., None], 1e-4), 0, 255).astype(np.uint8)
+    out[..., 3] = np.clip(w_a * 255.0, 0, 255).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
 def render_text_image(
     runs: Sequence[tuple[str, str, int, tuple[int, int, int, int]]],
     pad: int = 6,
+    *,
+    italic_deg: float = 0.0,
+    fallbacks: Sequence[str] | None = None,
 ) -> Image.Image:
-    """将多段 (text, font_path, size, rgba) 渲染为基线对齐、逐字缺字回退的透明 RGBA 图像。"""
+    """将多段 (text, font_path, size, rgba) 渲染为基线对齐、逐字缺字回退的透明 RGBA 图像（可选无痕斜体）。"""
     ctx = "".join(r[0] for r in runs)
     items = []
     for text, path, size, rgba in runs:
         for ch in text:
-            items.append((ch, get_font(font_for_char(path, ch, ctx), size), rgba))
+            items.append((ch, get_font(font_for_char(path, ch, ctx, fallbacks=fallbacks), size), rgba))
     if not items:
         return Image.new("RGBA", (max(1, 2 * pad), max(1, 2 * pad)), (0, 0, 0, 0))
     asc = max(f.getmetrics()[0] for _, f, _ in items)
@@ -150,6 +189,8 @@ def render_text_image(
     for ch, f, rgba in items:
         d.text((x, pad + asc), ch, font=f, fill=rgba, anchor="ls")
         x += f.getlength(ch)
+    if abs(italic_deg) >= 0.05:
+        img = shear_rgba_italic(img, italic_deg)
     return img
 
 
@@ -160,9 +201,14 @@ def render_gradient_text(
     top_rgb: tuple[int, int, int],
     bot_rgb: tuple[int, int, int],
     pad: int = 6,
+    *,
+    italic_deg: float = 0.0,
+    fallbacks: Sequence[str] | None = None,
 ) -> Image.Image:
-    """渲染纵向金属/珠光渐变艺术字透明 RGBA 图像。"""
-    mask_img = render_text_image([(text, font_path, size, (255, 255, 255, 255))], pad=pad)
+    """渲染纵向金属/珠光渐变艺术字透明 RGBA 图像（可选无痕斜体）。"""
+    mask_img = render_text_image(
+        [(text, font_path, size, (255, 255, 255, 255))], pad=pad, italic_deg=italic_deg, fallbacks=fallbacks
+    )
     arr = np.asarray(mask_img, np.float32)
     h, w = arr.shape[:2]
     alpha = arr[..., 3]

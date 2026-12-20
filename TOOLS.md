@@ -18,7 +18,7 @@
 | `lib/incremental.py` | `IncrementalRenderer`, `SegmentSpec`, `SegmentProgress`, `add_incremental_args`, `build_render_profile`, `parse_segments_arg`, `file_fingerprint` | 分段增量缓存 + 多核并行 + **全环境（TTY/非 TTY）每核 `[Core k/N]` 实时进度看板** |
 | `lib/ffmpeg_utils.py` | `get_ffmpeg`, `detect_hw_encoder`, `resolve_encoder`, `open_video_writer`, `close_video_writer`, `load_audio_mono`, `compute_audio_rms`, `concat_and_mux` | 内置 FFmpeg、QSV→`libx264`/`libx265` 自动回退、rawvideo 管道与 `-c:v copy` 无损拼接混音 |
 | `lib/media.py` | `VideoInfo`, `probe_video`, `probe_duration`, `extract_frames`, `load_audio_stereo`, `write_wav_stereo`, `make_vignette` | 媒体元信息探测、FFmpeg 快速抽帧、立体声读写、径向暗角遮罩 |
-| `lib/fonts.py` | `FONT_REG/BOLD/THIN/FLOW/KAI/BRUSH/SYM`, `pick_font`, `pick_system_font`, `get_font`, `has_glyph`, `font_for_char`, `render_text_image`, `render_gradient_text` | 跨平台字体探测、逐字缺字自动回退、渐变艺术字渲染 |
+| `lib/fonts.py` | `FONT_REG/BOLD/THIN/FLOW/KAI/BRUSH/WENKAI/YOZAI/SERIF_LIGHT/SYM`, `BUNDLED_BRUSH_FALLBACKS`, `pick_font`, `pick_system_font`, `get_font`, `has_glyph`, `font_for_char`, `shear_rgba_italic`, `render_text_image`, `render_gradient_text` | 跨平台字体探测、仓库内置零缺字回退链、无痕预乘 Alpha 斜体水平错切与渐变艺术字渲染 |
 | `lib/compositing.py` | `Sprite`, `smoothstep`, `ease_out`, `ease_in_out`, `seg_progress`, `to_sprite`, `glow_sprite`, `scale_sprite`, `blit_sprite`, `tight_crop_rgba`, `load_logo_sprite`, `add_glow_points` | 缓动曲线、外发光 Sprite 合成、透明 Logo 裁切、星尘发光粒子 |
 | `lib/cover_wall.py` | `CoverWallBackground`, `list_cover_images`, `covers_dir_fingerprint` | 专辑封面墙动态背景渲染 |
 

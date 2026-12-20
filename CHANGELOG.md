@@ -2,6 +2,17 @@
 
 本项目采用语义化版本（Semantic Versioning），随星雲小工坊的视频项目实战持续沉淀与发布通用渲染工具。
 
+## [v1.3.0] - 2026-12-20
+
+### Added & Improved
+- **字体渲染引擎增强（`tools/lib/fonts.py`）**：
+  - 新增 `shear_rgba_italic()` 预乘 Alpha 水平错切函数，支持在无原生斜体字库时通过 `render_text_image(..., italic_deg=...)` / `render_gradient_text(..., italic_deg=...)` 无黑边合成自然斜体；
+  - 新增 `FONT_WENKAI`、`FONT_YOZAI`、`FONT_SERIF_LIGHT` 与 `BUNDLED_BRUSH_FALLBACKS` 内置回退链，支持按需传入自定义 `fallbacks`；
+  - 修复 `FONT_BOLD` 在纯 Linux 环境下默认回退为斜体字库的问题，改为正体优先（`LXGWWenKai-Regular.ttf` / `NotoSansCJK-Bold`）；
+  - 增强 `has_glyph()` 对异常字形 `OSError` 的容错处理。
+- **亮背景字幕可读性增强（`tools/lib/compositing.py`）**：
+  - `glow_sprite()` 新增可选参数 `shadow_radius` 与 `shadow_strength`，支持在不压暗视频背景的前提下强化白色/渐变字幕的柔和暗底投影。
+
 ## [v1.2.0] - 2026-12-20
 
 ### Added & Changed

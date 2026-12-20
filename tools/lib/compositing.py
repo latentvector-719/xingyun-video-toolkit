@@ -69,9 +69,12 @@ def glow_sprite(
     radius: float,
     strength: float,
     shadow: bool = True,
+    *,
+    shadow_radius: float = 3.0,
+    shadow_strength: float = 0.55,
 ) -> Sprite:
     """为透明 RGBA 图像添加彩色外发光与可选柔和暗底投影。"""
-    pad = int(radius * 3) + 8
+    pad = int(max(radius, shadow_radius) * 3) + 8
     big = Image.new("RGBA", (img.width + 2 * pad, img.height + 2 * pad), (0, 0, 0, 0))
     big.alpha_composite(img, (pad, pad))
     rgb, a = to_sprite(big)
@@ -79,8 +82,8 @@ def glow_sprite(
     out_rgb = np.zeros_like(rgb)
     out_a = np.zeros_like(al)
     if shadow:
-        sh = cv2.GaussianBlur(al, (0, 0), 3.0)
-        sh = np.roll(sh, 2, axis=0) * 0.55
+        sh = cv2.GaussianBlur(al, (0, 0), shadow_radius)
+        sh = np.clip(np.roll(sh, 2, axis=0) * shadow_strength, 0.0, 0.92)
         out_a = sh
     if strength > 0:
         g = cv2.GaussianBlur(al, (0, 0), radius) * strength
