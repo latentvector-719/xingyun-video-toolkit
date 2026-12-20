@@ -1,0 +1,57 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Incremental render caches & temp files
+.cache_*/
+*.tmp
+*.log
+
+# OS / WSL / Editor residue
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Media, archives & binary assets (never track videos/audio/raw/outputs)
+*/raw/
+*/output/
+*/assets/
+*/docs/screenshots*/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.flv
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.docx
+*.pptx
+*.xlsx
+*.npz
+*.npy
+
+# Font binaries (tracked via tools/fonts/FONTS.md manifest instead)
+tools/fonts/*.ttf
+tools/fonts/*.otf
+tools/fonts/*.ttc
+tools/fonts/*.woff*

@@ -1,0 +1,44 @@
+# 星雲小工坊 — 通用工具与共享库速查（TOOLS）
+
+> **定位**：高密度 API 与 CLI 速查表（仅记录跨项目通用的 `tools/` 与 `tools/lib/`；单次项目专用脚本记录在 `<project>/PROJECT.md`）。
+
+## 1. 共享运行环境
+
+- **环境**：`.venv/bin/python`（Python `3.12.16`，`uv sync --python 3.12` 重建，配置见 `pyproject.toml` / `uv.lock`）
+- **核心依赖**：`imageio-ffmpeg 0.8.2`（内置 FFmpeg `9.0.2`）、`opencv-python-headless 5.1.0.95`、`numpy 2.5.5`、`pillow 13.0.0`
+- **共享字体**：`tools/fonts/` 17 款开源中文字体（清单见 [tools/fonts/FONTS.md](tools/fonts/FONTS.md)），跨平台自动映射
+
+## 2. 共享基础库（`tools/lib/`）
+
+在任意 `<project>/scripts/*.py` 中，将仓库 `tools/` 加入 `sys.path` 后直接 `from lib import ...`：
+
+| 模块 | 核心导出 | 一句话用途 |
+| :--- | :--- | :--- |
+| `lib/__init__.py` | `PROJECT_ROOT`, `project_path(*parts)` | 跨目录绝对根路径解析（任意 CWD 可运行） |
+| `lib/incremental.py` | `IncrementalRenderer`, `SegmentSpec`, `SegmentProgress`, `add_incremental_args`, `build_render_profile`, `parse_segments_arg`, `file_fingerprint` | 分段增量缓存 + 多核并行 + **全环境（TTY/非 TTY）每核 `[Core k/N]` 实时进度看板** |
+| `lib/ffmpeg_utils.py` | `get_ffmpeg`, `detect_hw_encoder`, `resolve_encoder`, `open_video_writer`, `close_video_writer`, `load_audio_mono`, `compute_audio_rms`, `concat_and_mux` | 内置 FFmpeg、QSV→`libx264`/`libx265` 自动回退、rawvideo 管道与 `-c:v copy` 无损拼接混音 |
+| `lib/media.py` | `VideoInfo`, `probe_video`, `probe_duration`, `extract_frames`, `load_audio_stereo`, `write_wav_stereo`, `make_vignette` | 媒体元信息探测、FFmpeg 快速抽帧、立体声读写、径向暗角遮罩 |
+| `lib/fonts.py` | `FONT_REG/BOLD/THIN/FLOW/KAI/BRUSH/SYM`, `pick_font`, `pick_system_font`, `get_font`, `has_glyph`, `font_for_char`, `render_text_image`, `render_gradient_text` | 跨平台字体探测、逐字缺字自动回退、渐变艺术字渲染 |
+| `lib/compositing.py` | `Sprite`, `smoothstep`, `ease_out`, `ease_in_out`, `seg_progress`, `to_sprite`, `glow_sprite`, `scale_sprite`, `blit_sprite`, `tight_crop_rgba`, `load_logo_sprite`, `add_glow_points` | 缓动曲线、外发光 Sprite 合成、透明 Logo 裁切、星尘发光粒子 |
+| `lib/cover_wall.py` | `CoverWallBackground`, `list_cover_images`, `covers_dir_fingerprint` | 专辑封面墙动态背景渲染 |
+
+## 3. 全局通用 CLI 工具（`tools/`）
+
+```bash
+# 1. 新建项目骨架 + 可选生成标准多核增量脚本模板
+.venv/bin/python tools/init_project.py <slug> --title "<项目名>" [--script render_main]
+
+# 2. 视频体检（紧凑 JSON 规格）+ 生成带时间戳的 4x3 审片拼图（看 1 张图审全片）
+.venv/bin/python tools/inspect_video.py <video.mp4> [--grid /tmp/sheet.jpg --cols 4 --rows 3] [--times 1.5,12,28]
+
+# 3. 任意视频转通用 H.264 + AAC（默认无损拷音轨，带实时秒数进度条）
+.venv/bin/python tools/convert_to_h264.py <input.mp4> [-o out.mp4] [--crf 18] [--preset medium]
+
+# 4. 审片 Markdown 文档（含标注截图）转 A4 PDF
+.venv/bin/python tools/md_to_pdf.py <input.md> <output.pdf>
+
+# 5. 通用复古转场：老放映机独立过场 / 两段衔接预览 / 老胶片照片闪回
+.venv/bin/python tools/make_projector_flashback.py -o <out.mp4>
+.venv/bin/python tools/make_projector_transition_preview.py --v1 <a.mp4> --v2 <b.mp4> -o <out.mp4>
+.venv/bin/python tools/make_film_reel_transition.py --v1 <a.mp4> --v2 <b.mp4> --photos <dir> -o <out.mp4>
+```
