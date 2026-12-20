@@ -5,11 +5,11 @@
 ## [v1.4.0] - 2026-12-20
 
 ### Added & Improved
-- **首期作品 5 款特效全部脱敏上线并配齐实景动图预览（[`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md)）**：
-  - 新增 `candle_starlight_transition.py`（暖调烛火化星尘 + 6 条动态声波磨砂玻璃语音气泡 + 汇流「▶ 正在播放」转场模板）；
-  - 新增 `cinematic_trailer_framework.py`（2.39:1 宽银幕遮幅 + 70 BPM 节拍硬切 + 三联屏 + 变形炫光 + 骤停 Drop 大卡预告片框架）；
-  - 新增 `cinematic_lyrics_subtitles.py`（多情绪主题配色 + 音频能量脉冲 + 流光扫光 + 横排/诗意竖排歌词字幕引擎）；
-  - 为全部 5 款特效生成并内嵌轻量高清循环预览动图（`previews/*.gif`），打开文档即可直观预览每一款效果。
+- **首期作品 5 套合成与转场模板全部脱敏上线并配齐 GIF 预览（[`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md)）**：
+  - 新增 `candle_starlight_transition.py`（暖光粒子消散转场 + 半透明磨砂玻璃气泡与动态频谱波形条 + 向心缩放汇聚过渡）；
+  - 新增 `cinematic_trailer_framework.py`（2.39:1 Letterbox 遮幅 + 70 BPM 节拍硬切 + Triptych 三分屏 + Anamorphic 水平眩光 + 骤停定版字卡）；
+  - 新增 `cinematic_lyrics_subtitles.py`（多配色预设 + 音频能量辉光 + 线性扫光遮罩 + 横排/竖排双版式字幕引擎）；
+  - 为全部 5 套模块生成并内嵌循环预览动图（`previews/*.gif`），直接展示于仓库首页 `README.md`。
 - **共享合成库增强（`tools/lib/compositing.py`）**：
   - `blit_sprite()` 与 `add_glow_points()` 新增可选 `scale` 参数，原生支持 1080p 虚拟坐标系向 `--draft` / 1080p / 4K 任意分辨率透明缩放。
 - **文档与字体清单同步**：更新 `TOOLS.md` 与 `tools/fonts/FONTS.md` 速查条目，修正历史链接。

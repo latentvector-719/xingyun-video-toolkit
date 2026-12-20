@@ -6,19 +6,19 @@
 
 如果你在星雲小工坊发布的某期视频中看到了喜欢的片尾、转场、预告片或字幕动效，可直接按期进入对应目录查看效果清单并获取脱敏可复现脚本（总览见 [`showcases/README.md`](showcases/README.md)）：
 
-| 发布日期 | 视频企划 | 特效导览与脚本目录 | 本期特色效果 |
+| 发布日期 | 视频企划 | 特效导览与脚本目录 | 收录模块 |
 | :---: | :--- | :--- | :--- |
-| **2026-12-22** | **2026 生日祝福特别企划** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md) | 全部 5 款特效已开源并配齐实景预览动图：星海五段式片尾报幕、复古老放映机/胶片转场、暖调烛火化星尘与磨砂语音气泡转场、30s 影院级悬念预告片框架、影视级场景化歌词字幕动效 |
+| **2026-12-22** | **2026 生日特别企划** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md) | 滚屏片尾与粒子汇聚、16mm/35mm 胶片过场、粒子消散与磨砂气泡过场、2.39:1 节拍硬切与三联屏模板、动态歌词字幕与竖排扫光合成 |
 
-### ✨ 实景动图预览画廊（点击脚本名直达源码与一键复现）
+### 效果预览与脚本索引
 
-| 效果动图预览 | 特效模块与说明 |
+| 效果预览 | 模块名称与技术说明 |
 | :---: | :--- |
-| ![星海五段式片尾报幕](showcases/2026-12-22-birthday-special/previews/end_credits_starlight.gif) | **[星海五段式片尾报幕](showcases/2026-12-22-birthday-special/end_credits_starlight.py)**<br>献词渐显 + 宽平顶高亮慢速滚动名单 + 发光艺术字星海旋聚 + 压轴寄语 + 厂牌徽章落版 |
-| ![老放映机与胶片闪回转场](showcases/2026-12-22-birthday-special/previews/film_projector_transition.gif) | **[老放映机 & 胶片闪回转场](tools/make_projector_flashback.py)**<br>16mm/35mm 胶片齿孔滚动、漏光闪烁、加速照片闪回与复古机械音效 |
-| ![暖调烛火化星尘与磨砂语音气泡转场](showcases/2026-12-22-birthday-special/previews/candle_starlight_transition.gif) | **[暖调烛火化星尘 & 磨砂语音气泡转场](showcases/2026-12-22-birthday-special/candle_starlight_transition.py)**<br>暖金烛火吹散化星尘 + 动态声波磨砂玻璃语音气泡 + 汇流「▶ 正在播放」 |
-| ![30s 影院级悬念预告片框架](showcases/2026-12-22-birthday-special/previews/cinematic_trailer_framework.gif) | **[30s 影院级悬念预告片框架](showcases/2026-12-22-birthday-special/cinematic_trailer_framework.py)**<br>2.39:1 宽银幕遮幅 + 70 BPM 节拍硬切 + 三联屏 + 变形炫光 + 骤停 Drop 揭晓大卡 |
-| ![影视级场景化歌词字幕动效](showcases/2026-12-22-birthday-special/previews/cinematic_lyrics_subtitles.gif) | **[影视级场景化歌词字幕动效](showcases/2026-12-22-birthday-special/cinematic_lyrics_subtitles.py)**<br>多情绪主题配色 + 音频能量脉冲 + 流光扫光 + 诗意右侧竖排/横排双排版 |
+| ![五段式滚屏片尾与粒子汇聚](showcases/2026-12-22-birthday-special/previews/end_credits_starlight.gif) | **[五段式滚屏片尾与粒子汇聚](showcases/2026-12-22-birthday-special/end_credits_starlight.py)**<br>开场渐显 + 中心焦段高亮滚屏演职员表 + 粒子向心汇聚字效 + 落版 Logo 合成（支持封面墙背景与 BGM 自动淡入淡出） |
+| ![16mm/35mm 胶片过场与放映机闪回](showcases/2026-12-22-birthday-special/previews/film_projector_transition.gif) | **[16mm/35mm 胶片过场与放映机闪回](tools/make_projector_flashback.py)**<br>胶片齿孔滚动、门框抖动、漏光闪烁（Light Leak）与逐帧加速闪回叠化，内置机械快门音效合成 |
+| ![粒子消散与磨砂玻璃气泡过场](showcases/2026-12-22-birthday-special/previews/candle_starlight_transition.gif) | **[粒子消散与磨砂玻璃气泡过场](showcases/2026-12-22-birthday-special/candle_starlight_transition.py)**<br>暖光粒子消散转场 + 半透明磨砂 UI 气泡（含动态频谱波形条）+ 向心缩放汇聚过渡 |
+| ![2.39:1 宽银幕节拍硬切与三联屏模板](showcases/2026-12-22-birthday-special/previews/cinematic_trailer_framework.gif) | **[2.39:1 宽银幕节拍硬切与三联屏模板](showcases/2026-12-22-birthday-special/cinematic_trailer_framework.py)**<br>2.39:1 遮幅（Letterbox）+ 70 BPM 节拍对齐硬切 + 三分屏（Triptych）+ 变形宽银幕水平眩光（Anamorphic Lens Flare）+ 节拍骤停定版字卡 |
+| ![动态歌词字幕与竖排扫光合成](showcases/2026-12-22-birthday-special/previews/cinematic_lyrics_subtitles.gif) | **[动态歌词字幕与竖排扫光合成](showcases/2026-12-22-birthday-special/cinematic_lyrics_subtitles.py)**<br>多配色预设 + 音频能量驱动辉光 + 线性扫光遮罩（Sweep Light）+ 横排 / 竖排双版式字幕渲染 |
 
 ## 核心能力
 
