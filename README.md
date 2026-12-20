@@ -28,17 +28,23 @@ git clone https://github.com/latentvector-719/xingyun-video-toolkit.git
 cd xingyun-video-toolkit
 uv sync --python 3.12
 
-# 2. 初始化一个新剪辑项目并生成多核增量脚本模板
+# 2. 零素材依赖直接试跑示例（多核增量 + 每核实时进度条 + 星空渐变艺术字）
+.venv/bin/python examples/demo_starlight_credits.py --draft --workers 2
+
+# 3. 运行冒烟测试校验环境
+.venv/bin/python tests/test_smoke.py
+
+# 4. 初始化一个新剪辑项目并生成多核增量脚本模板
 .venv/bin/python tools/init_project.py my-video-project --title "我的视频项目" --script render_main
 
-# 3. 视频体检与审片拼图
+# 5. 视频体检与审片拼图
 .venv/bin/python tools/inspect_video.py path/to/video.mp4 --grid /tmp/sheet.jpg --cols 4 --rows 3
 
-# 4. 通用 H.264 兼容转码（带实时进度条）
+# 6. 通用 H.264 兼容转码（带实时进度条）
 .venv/bin/python tools/convert_to_h264.py path/to/input.mp4
 ```
 
-详细 API 与参数说明见 [TOOLS.md](TOOLS.md)，AI 协同剪辑工作流规范见 [AGENTS.md](AGENTS.md)，推荐开源中文字体清单见 [tools/fonts/FONTS.md](tools/fonts/FONTS.md)。
+详细 API 与参数说明见 [TOOLS.md](TOOLS.md)，版本演进见 [CHANGELOG.md](CHANGELOG.md)，AI 协同剪辑工作流规范见 [AGENTS.md](AGENTS.md)，推荐开源中文字体清单见 [tools/fonts/FONTS.md](tools/fonts/FONTS.md)。
 
 ## License
 

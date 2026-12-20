@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""星雲小工坊工具库轻量冒烟测试（零外部测试框架依赖，~3 秒跑完）。
+
+运行：
+  .venv/bin/python tests/test_smoke.py
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_TOOLS = os.path.join(_ROOT, "tools")
+if _TOOLS not in sys.path:
+    sys.path.insert(0, _TOOLS)
+
+from lib import (
+    FONT_BOLD,
+    FONT_FLOW,
+    FONT_REG,
+    IncrementalRenderer,
+    SegmentProgress,
+    SegmentSpec,
+    close_video_writer,
+    get_ffmpeg,
+    make_vignette,
+    open_video_writer,
+    probe_video,
+    render_gradient_text,
+)
+
+
+def _worker_solid(out_path: str, w: int, h: int, fps: int, n_frames: int, color: tuple[int, int, int]) -> None:
+    proc = open_video_writer(out_path, w, h, fps, encoder="libx264")
+    prog = SegmentProgress(out_path, n_frames, interval_sec=0.1)
+    fr = np.full((h, w, 3), color, dtype=np.uint8).tobytes()
+    try:
+        for i in range(n_frames):
+            proc.stdin.write(fr)
+            prog.update(i + 1)
+    finally:
+        close_video_writer(proc)
+
+
+def run_smoke_tests() -> None:
+    # 1. FFmpeg & cross-platform fonts
+    ff = get_ffmpeg()
+    assert os.path.isfile(ff), f"FFmpeg missing: {ff}"
+    for fp in (FONT_REG, FONT_BOLD, FONT_FLOW):
+        assert os.path.isfile(fp), f"Font missing: {fp}"
+    img = render_gradient_text("测试星海", FONT_FLOW, 48, (255, 255, 255), (255, 200, 120))
+    assert img.width > 50 and img.height > 20, "Gradient text render failed"
+
+    # 2. Vignette helper
+    vig = make_vignette(128, 72)
+    assert vig.shape == (72, 128, 1) and float(vig.max()) <= 1.001
+
+    # 3. 2-core IncrementalRenderer + probe_video + inspect_video contact sheet
+    with tempfile.TemporaryDirectory(prefix="xingyun_smoke_") as d:
+        out_mp4 = os.path.join(d, "smoke.mp4")
+        specs = [
+            SegmentSpec("seg1", {"c": 1}, worker_fn=_worker_solid, worker_args=(128, 72, 15, 15, (30, 50, 90))),
+            SegmentSpec("seg2", {"c": 2}, worker_fn=_worker_solid, worker_args=(128, 72, 15, 15, (90, 40, 60))),
+        ]
+        IncrementalRenderer(out_mp4).run(specs, workers=2, force=True)
+        info = probe_video(out_mp4)
+        assert info.width == 128 and info.height == 72 and info.duration >= 1.8, f"Unexpected info: {info}"
+
+        sheet = os.path.join(d, "sheet.jpg")
+        subprocess.run(
+            [sys.executable, os.path.join(_TOOLS, "inspect_video.py"), out_mp4, "--grid", sheet, "--cols", "2", "--rows", "1"],
+            check=True,
+            capture_output=True,
+        )
+        assert os.path.isfile(sheet) and os.path.getsize(sheet) > 1000, "Contact sheet generation failed"
+
+    print("[SMOKE TEST PASSED] All core toolkit modules verified.")
+
+
+if __name__ == "__main__":
+    run_smoke_tests()
