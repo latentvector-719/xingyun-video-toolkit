@@ -2,6 +2,12 @@
 
 本项目采用语义化版本（Semantic Versioning），随星雲小工坊的视频项目实战持续沉淀与发布通用渲染工具。
 
+## [v1.1.0] - 2026-12-20
+
+### Added
+- 新增项目级精品特效模板库 [`templates/`](templates/README.md)。
+- 首批上线 [`templates/end_credits_starlight.py`](templates/end_credits_starlight.py) 五段式星海片尾报幕通用模板（支持 `--init-config` / `--config` JSON 配置自定义分组名单与祝福星海、可选封面墙背景与 BGM 自动淡入淡出混音、多核增量与每核实时进度条）。
+
 ## [v1.0.1] - 2026-12-20
 
 ### Added
