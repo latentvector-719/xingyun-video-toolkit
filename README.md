@@ -58,7 +58,7 @@ uv sync --python 3.12
 
 ## Authors / Co-Created By
 
-- **myt**（星雲小工坊 / `@latentvector-719`）
+- **鲁智深倒拔二叉树**（星雲小工坊 / `@latentvector-719`）
 - **Antigravity**（AI Co-Author）
 
 ## License
