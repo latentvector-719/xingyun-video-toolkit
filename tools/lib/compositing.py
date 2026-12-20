@@ -122,15 +122,16 @@ def blit_sprite(
     cy: float,
     opacity: float = 1.0,
     mask_fn=None,
+    scale: float = 1.0,
 ) -> None:
-    """将 Sprite 居中叠加到 float32 RGB 帧缓冲上（自动裁剪越界区域）。"""
+    """将 Sprite 居中叠加到 float32 RGB 帧缓冲上（支持虚拟坐标系 scale 缩放，自动裁剪越界区域）。"""
     if opacity <= 0.003:
         return
     H, W = frame.shape[:2]
     rgb, a = spr
     h, w = a.shape[:2]
-    x0 = int(round(cx - w / 2))
-    y0 = int(round(cy - h / 2))
+    x0 = int(round(cx * scale - w / 2))
+    y0 = int(round(cy * scale - h / 2))
     fx0, fy0 = max(0, x0), max(0, y0)
     fx1, fy1 = min(W, x0 + w), min(H, y0 + h)
     if fx1 <= fx0 or fy1 <= fy0:
@@ -138,7 +139,7 @@ def blit_sprite(
     sx0, sy0 = fx0 - x0, fy0 - y0
     sa = a[sy0 : sy0 + (fy1 - fy0), sx0 : sx0 + (fx1 - fx0)] * opacity
     if mask_fn is not None:
-        rows = np.arange(fy0, fy1, dtype=np.float32)
+        rows = np.arange(fy0, fy1, dtype=np.float32) / scale
         sa = sa * mask_fn(rows)[:, None, None]
     sc = rgb[sy0 : sy0 + (fy1 - fy0), sx0 : sx0 + (fx1 - fx0)]
     dst = frame[fy0:fy1, fx0:fx1]
@@ -154,11 +155,12 @@ def add_glow_points(
     glow_sigma: float = 6.0,
     core: float = 1.0,
     glow: float = 1.0,
+    scale: float = 1.0,
 ) -> None:
-    """向量化绘制带高亮核心与 1/4 分辨率光晕的星尘/粒子点。"""
+    """向量化绘制带高亮核心与 1/4 分辨率光晕的星尘/粒子点（支持虚拟坐标系 scale 缩放）。"""
     H, W = frame.shape[:2]
-    xs = np.asarray(xs, np.float32)
-    ys = np.asarray(ys, np.float32)
+    xs = np.asarray(xs, np.float32) * scale
+    ys = np.asarray(ys, np.float32) * scale
     inten = np.asarray(inten, np.float32)
     if xs.size == 0:
         return
@@ -172,14 +174,15 @@ def add_glow_points(
         yi = ys.astype(np.int32)
         buf = np.zeros((H, W), np.float32)
         np.add.at(buf, (yi, xi), inten)
-        buf = cv2.GaussianBlur(buf, (0, 0), 1.1) * 6.0 * core
+        buf = cv2.GaussianBlur(buf, (0, 0), max(0.6, 1.1 * scale)) * 6.0 * core
         frame += np.clip(buf, 0, 1.6)[..., None] * col
     if glow > 0:
-        q = 4
+        q = 4 if scale >= 0.8 else 2
         xq = np.clip((xs / q).astype(np.int32), 0, W // q - 1)
         yq = np.clip((ys / q).astype(np.int32), 0, H // q - 1)
         g = np.zeros((H // q, W // q), np.float32)
         np.add.at(g, (yq, xq), inten)
-        g = cv2.GaussianBlur(g, (0, 0), max(0.6, glow_sigma / q)) * (glow_sigma / q) ** 2 * 2.2 * glow
+        gs = max(0.6, glow_sigma * scale / q)
+        g = cv2.GaussianBlur(g, (0, 0), gs) * (gs ** 2) * 2.2 * glow
         g = cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
         frame += np.clip(g, 0, 1.2)[..., None] * col

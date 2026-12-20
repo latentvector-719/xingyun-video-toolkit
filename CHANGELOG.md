@@ -2,6 +2,18 @@
 
 本项目采用语义化版本（Semantic Versioning），随星雲小工坊的视频项目实战持续沉淀与发布通用渲染工具。
 
+## [v1.4.0] - 2026-12-20
+
+### Added & Improved
+- **首期作品 5 款特效全部脱敏上线并配齐实景动图预览（[`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md)）**：
+  - 新增 `candle_starlight_transition.py`（暖调烛火化星尘 + 6 条动态声波磨砂玻璃语音气泡 + 汇流「▶ 正在播放」转场模板）；
+  - 新增 `cinematic_trailer_framework.py`（2.39:1 宽银幕遮幅 + 70 BPM 节拍硬切 + 三联屏 + 变形炫光 + 骤停 Drop 大卡预告片框架）；
+  - 新增 `cinematic_lyrics_subtitles.py`（多情绪主题配色 + 音频能量脉冲 + 流光扫光 + 横排/诗意竖排歌词字幕引擎）；
+  - 为全部 5 款特效生成并内嵌轻量高清循环预览动图（`previews/*.gif`），打开文档即可直观预览每一款效果。
+- **共享合成库增强（`tools/lib/compositing.py`）**：
+  - `blit_sprite()` 与 `add_glow_points()` 新增可选 `scale` 参数，原生支持 1080p 虚拟坐标系向 `--draft` / 1080p / 4K 任意分辨率透明缩放。
+- **文档与字体清单同步**：更新 `TOOLS.md` 与 `tools/fonts/FONTS.md` 速查条目，修正历史链接。
+
 ## [v1.3.0] - 2026-12-20
 
 ### Added & Improved
@@ -22,8 +34,8 @@
 ## [v1.1.0] - 2026-12-20
 
 ### Added
-- 新增项目级精品特效模板库 [`templates/`](templates/README.md)。
-- 首批上线 [`templates/end_credits_starlight.py`](templates/end_credits_starlight.py) 五段式星海片尾报幕通用模板（支持 `--init-config` / `--config` JSON 配置自定义分组名单与祝福星海、可选封面墙背景与 BGM 自动淡入淡出混音、多核增量与每核实时进度条）。
+- 新增项目级精品特效模板库（现已归位至 [`showcases/`](showcases/README.md)）。
+- 首批上线 [`end_credits_starlight.py`](showcases/2026-12-22-birthday-special/end_credits_starlight.py) 五段式星海片尾报幕通用模板（支持 `--init-config` / `--config` JSON 配置自定义分组名单与祝福星海、可选封面墙背景与 BGM 自动淡入淡出混音、多核增量与每核实时进度条）。
 
 ## [v1.0.1] - 2026-12-20
 
