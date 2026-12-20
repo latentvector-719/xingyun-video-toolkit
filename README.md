@@ -10,6 +10,16 @@
 | :---: | :--- | :--- | :--- |
 | **2026-12-22** | **2026 生日祝福特别企划** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md) | 全部 5 款特效已开源并配齐实景预览动图：星海五段式片尾报幕、复古老放映机/胶片转场、暖调烛火化星尘与磨砂语音气泡转场、30s 影院级悬念预告片框架、影视级场景化歌词字幕动效 |
 
+### ✨ 实景动图预览画廊（点击脚本名直达源码与一键复现）
+
+| 效果动图预览 | 特效模块与说明 |
+| :---: | :--- |
+| ![星海五段式片尾报幕](showcases/2026-12-22-birthday-special/previews/end_credits_starlight.gif) | **[星海五段式片尾报幕](showcases/2026-12-22-birthday-special/end_credits_starlight.py)**<br>献词渐显 + 宽平顶高亮慢速滚动名单 + 发光艺术字星海旋聚 + 压轴寄语 + 厂牌徽章落版 |
+| ![老放映机与胶片闪回转场](showcases/2026-12-22-birthday-special/previews/film_projector_transition.gif) | **[老放映机 & 胶片闪回转场](tools/make_projector_flashback.py)**<br>16mm/35mm 胶片齿孔滚动、漏光闪烁、加速照片闪回与复古机械音效 |
+| ![暖调烛火化星尘与磨砂语音气泡转场](showcases/2026-12-22-birthday-special/previews/candle_starlight_transition.gif) | **[暖调烛火化星尘 & 磨砂语音气泡转场](showcases/2026-12-22-birthday-special/candle_starlight_transition.py)**<br>暖金烛火吹散化星尘 + 动态声波磨砂玻璃语音气泡 + 汇流「▶ 正在播放」 |
+| ![30s 影院级悬念预告片框架](showcases/2026-12-22-birthday-special/previews/cinematic_trailer_framework.gif) | **[30s 影院级悬念预告片框架](showcases/2026-12-22-birthday-special/cinematic_trailer_framework.py)**<br>2.39:1 宽银幕遮幅 + 70 BPM 节拍硬切 + 三联屏 + 变形炫光 + 骤停 Drop 揭晓大卡 |
+| ![影视级场景化歌词字幕动效](showcases/2026-12-22-birthday-special/previews/cinematic_lyrics_subtitles.gif) | **[影视级场景化歌词字幕动效](showcases/2026-12-22-birthday-special/cinematic_lyrics_subtitles.py)**<br>多情绪主题配色 + 音频能量脉冲 + 流光扫光 + 诗意右侧竖排/横排双排版 |
+
 ## 核心能力
 
 - **分段增量多核渲染引擎（`tools/lib/incremental.py`）**
