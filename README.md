@@ -56,6 +56,11 @@ uv sync --python 3.12
 
 详细 API 与参数说明见 [TOOLS.md](TOOLS.md)，版本演进见 [CHANGELOG.md](CHANGELOG.md)，AI 协同剪辑工作流规范见 [AGENTS.md](AGENTS.md)，推荐开源中文字体清单见 [tools/fonts/FONTS.md](tools/fonts/FONTS.md)。
 
+## Authors / Co-Created By
+
+- **myt**（星雲小工坊 / `@latentvector-719`）
+- **Antigravity**（AI Co-Author）
+
 ## License
 
 MIT License

@@ -2,6 +2,10 @@
 name = "xingyun-video"
 version = "0.1.0"
 description = "星雲小工坊视频剪辑工作区与共享工具环境"
+authors = [
+    { name = "myt (XingYun Studio)" },
+    { name = "Antigravity" },
+]
 requires-python = ">=3.12"
 dependencies = [
     "imageio-ffmpeg>=0.6.0",
