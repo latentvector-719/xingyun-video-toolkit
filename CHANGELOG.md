@@ -2,6 +2,12 @@
 
 本项目采用语义化版本（Semantic Versioning），随星雲小工坊的视频项目实战持续沉淀与发布通用渲染工具。
 
+## [v1.7.1] - 2026-12-21
+
+### Improved
+- **通用 H.264 转码工具增强（`tools/convert_to_h264.py`）**：
+  - 新增分辨率缩放（`--scale` / `--width` / `--height`）、帧率重采样（`--fps`）、VBV 峰值码率控制（`--maxrate` / `--bufsize`）与本地暂存写入，提升跨平台高规格母带转码稳定性；同步更新 `TOOLS.md` 命令速查。
+
 ## [v1.7.0] - 2026-12-21
 
 ### Added & Improved

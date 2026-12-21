@@ -34,8 +34,8 @@
 # 2. 视频体检（紧凑 JSON 规格）+ 生成带时间戳的 4x3 审片拼图（看 1 张图审全片）
 .venv/bin/python tools/inspect_video.py <video.mp4> [--grid /tmp/sheet.jpg --cols 4 --rows 3] [--times 1.5,12,28]
 
-# 3. 任意视频转通用 H.264 + AAC（默认无损拷音轨，带实时秒数进度条）
-.venv/bin/python tools/convert_to_h264.py <input.mp4> [-o out.mp4] [--crf 18] [--preset medium]
+# 3. 任意视频转通用 H.264 + AAC / 降分辨率降帧率瘦身压制（默认无损拷音轨，带实时秒数进度条）
+.venv/bin/python tools/convert_to_h264.py <input.mp4> [-o out.mp4] [--crf 18] [--preset medium] [--height 1080] [--fps 30] [--maxrate 3200]
 
 # 4. 审片 Markdown 文档（含标注截图）转 A4 PDF
 .venv/bin/python tools/md_to_pdf.py <input.md> <output.pdf>
