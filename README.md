@@ -9,13 +9,28 @@
 
   <p><b>星云小工坊 · Video-as-Code 视频渲染工具库</b></p>
 
-  <p><i>飞黄如星，潇洒凌雲 · 星辰大海，为雲而来 · 玫瑰星云，永不凋零</i></p>
+  <p>
+    <a href="https://space.bilibili.com/1603555706">
+      <img src="https://readme-typing-svg.demolab.com?font=Noto+Sans+SC&weight=600&size=18&duration=3200&pause=1100&color=E85D9E&center=true&vCenter=true&width=620&height=36&lines=%E9%A3%9E%E9%BB%84%E5%A6%82%E6%98%9F%EF%BC%8C%E6%BD%87%E6%B4%92%E5%87%8C%E9%9B%B2;%E6%98%9F%E8%BE%B0%E5%A4%A7%E6%B5%B7%EF%BC%8C%E4%B8%BA%E9%9B%B2%E8%80%8C%E6%9D%A5;%E7%8E%AB%E7%91%B0%E6%98%9F%E4%BA%91%EF%BC%8C%E6%B0%B8%E4%B8%8D%E5%87%8B%E9%9B%B6;%E7%94%A8%E4%BB%A3%E7%A0%81%E5%86%99%E5%85%89%E5%BD%B1+%C2%B7+Video-as-Code" alt="飞黄如星，潇洒凌雲 · 星辰大海，为雲而来 · 玫瑰星云，永不凋零" />
+    </a>
+  </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white" alt="Python 3.12+">
-    <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
-    <img src="https://img.shields.io/badge/Workflow-Video--as--Code-blueviolet" alt="Video-as-Code">
+    <img src="https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+">
+    <img src="https://img.shields.io/badge/OpenCV-4.10+-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV">
+    <img src="https://img.shields.io/badge/FFmpeg-Built--in-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg">
+    <img src="https://img.shields.io/badge/Render-4K%2060fps%20%7C%20Multi--Core-EC4899?style=flat-square" alt="4K 60fps Multi-Core">
+    <img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square" alt="MIT License">
   </p>
+
+  <p>
+    <a href="https://space.bilibili.com/1603555706" target="_blank"><img src="https://img.shields.io/badge/Bilibili-%E6%98%9F%E4%BA%91%E5%B0%8F%E5%B7%A5%E5%9D%8A-FB7299?style=for-the-badge&logo=bilibili&logoColor=white" alt="Bilibili 星云小工坊"></a>
+    <a href="https://www.douyin.com/user/MS4wLjABAAAAJcEZAYp1I9ogft-Ti4qykwelTgMzmvbPS-6Sw6oyO_2ZnuBQAzRAXzrZqkdCXSOd" target="_blank"><img src="https://img.shields.io/badge/%E6%8A%96%E9%9F%B3-%E6%98%9F%E4%BA%91%E5%B0%8F%E5%B7%A5%E5%9D%8A-111111?style=for-the-badge&logo=tiktok&logoColor=white" alt="抖音 星云小工坊"></a>
+    <a href="https://weibo.com/u/8419112297" target="_blank"><img src="https://img.shields.io/badge/%E5%BE%AE%E5%8D%9A-%E6%98%9F%E4%BA%91%E5%B0%8F%E5%B7%A5%E5%9D%8A-E6162D?style=for-the-badge&logo=sinaweibo&logoColor=white" alt="微博 星云小工坊"></a>
+    <a href="https://xhslink.com/o/1kxoj9VwRG8" target="_blank"><img src="https://img.shields.io/badge/%E5%B0%8F%E7%BA%A2%E4%B9%A6-%E6%98%9F%E4%BA%91%E5%B0%8F%E5%B7%A5%E5%9D%8A-FF2442?style=for-the-badge&logo=xiaohongshu&logoColor=white" alt="小红书 星云小工坊"></a>
+  </p>
+
+  <img src="assets/divider.svg" alt="" width="100%">
 </div>
 
 一套基于 Python + OpenCV + Pillow + FFmpeg 的 **Video-as-Code（代码即视频工程）** 开源工具库与渲染基础引擎，沉淀自 **星云小工坊** 的实际视频制作项目。
@@ -100,15 +115,12 @@ uv sync --python 3.12
 
 MIT License
 
----
-
 <div align="center">
+  <img src="assets/divider.svg" alt="" width="100%">
 
-*“梦想是不会发光的，发光的是，追梦的你！”*  
-<sub>—— 黄霄雲</sub>
+  <p><i>“梦想是不会发光的，发光的是，追梦的你！”</i><br/><sub>—— 黄霄雲</sub></p>
 
-<br/>
+  <p><sub>如果这里的工具帮到了你的视频创作，或者你也是同行的追梦魔星，欢迎点亮右上角的 ⭐ Star，一起把光影写进代码里。</sub></p>
 
-<sub>Made with ❤️ by <b>星云小工坊</b></sub>
-
+  <p><sub>Made with ❤️ by <b>星云小工坊</b></sub></p>
 </div>

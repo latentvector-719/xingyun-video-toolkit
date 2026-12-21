@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="100%" height="24" fill="none">
+  <defs>
+    <linearGradient id="nebulaLine" x1="0" y1="12" x2="1200" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#A855F7" stop-opacity="0.55"/>
+      <stop offset="44%" stop-color="#EC4899" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#FDE68A" stop-opacity="1"/>
+      <stop offset="56%" stop-color="#EC4899" stop-opacity="0.9"/>
+      <stop offset="78%" stop-color="#A855F7" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F472B6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="11" width="1200" height="2" rx="1" fill="url(#nebulaLine)"/>
+  <ellipse cx="600" cy="12" rx="90" ry="6" fill="url(#centerGlow)"/>
+  <!-- Center 4-point star -->
+  <path d="M600 3 L602.2 9.8 L609 12 L602.2 14.2 L600 21 L597.8 14.2 L591 12 L597.8 9.8 Z" fill="#FDE68A"/>
+  <!-- Flanking mini stars -->
+  <circle cx="480" cy="12" r="2" fill="#F472B6" fill-opacity="0.85"/>
+  <circle cx="720" cy="12" r="2" fill="#F472B6" fill-opacity="0.85"/>
+  <circle cx="340" cy="12" r="1.4" fill="#C084FC" fill-opacity="0.65"/>
+  <circle cx="860" cy="12" r="1.4" fill="#C084FC" fill-opacity="0.65"/>
+</svg>
