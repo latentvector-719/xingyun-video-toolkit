@@ -90,6 +90,9 @@
 
 ## 快速开始
 
+> [!TIP]
+> **环境建议**：强烈推荐在 **Linux / macOS 或 Windows WSL2** 环境下配合 AI 编程助手运行本工具库，可避免原生 Windows PowerShell 的字符转义、UTF-8 编码与路径兼容问题，显著提升协作效率。
+
 ```bash
 # 1. 克隆仓库并安装 Python 3.12 共享环境（自动内置 FFmpeg）
 git clone https://github.com/latentvector-719/xingyun-video-toolkit.git
