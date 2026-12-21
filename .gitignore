@@ -41,6 +41,7 @@ Thumbs.db
 *.pdf
 *.png
 !assets/logo-*.png
+!assets/social-preview.png
 !assets/divider.svg
 *.jpg
 *.jpeg
