@@ -1,42 +1,50 @@
-# AGENTS.md — xingyun-video-toolkit 通用协作指南
+# AGENTS.md
 
-本文件面向使用本仓库开展 **Video-as-Code（代码即视频工程）** 创作的开发者与 AI 编程助手（Antigravity、Cursor、Claude Code、Codex 等），约定仓库结构、常用命令、渲染开发规范以及构图与性能红线。
+Instructions for AI coding agents working with **xingyun-video-toolkit** (Python 3.12 Video-as-Code rendering toolkit). Keep changes minimal, reproducible, and verifiable.
 
-## 1. 仓库结构与文件边界
+## Environment & Commands
 
-- `tools/lib/`：跨项目复用的共享渲染基础库（分段增量引擎、FFmpeg 管道、媒体探测、跨平台字体、Sprite/光学/ROI 合成、音频 DSP、角标修复、3D 样条轨迹、封面墙）。
-- `tools/`：通用 CLI 工具（项目脚手架、视频体检拼图、H.264 转码、SRT 字幕叠加、胶片转场、Markdown 转 PDF）与字体清单 `tools/fonts/FONTS.md`。
-- `showcases/`：按作品期数归档的脱敏参数化特效、转场、预告片与封面模板（均附预览图）。
-- `examples/` & `tests/`：零外部素材可运行示例与轻量冒烟测试。
-- **新建个人/团队视频项目**：使用 `tools/init_project.py` 在独立目录 `<project>/` 下隔离 `scripts/`（渲染脚本）与 `docs/`（分镜/字幕纯文本）；所有原始素材、音频、贴图、成品视频、字体二进制与 `.cache_*/` 缓存均由 `.gitignore` 排除，严禁提交进 Git。
+- **Runtime**: Python 3.12 managed by `uv` (`.venv/bin/python`, bundles FFmpeg via `imageio-ffmpeg` — no system `ffmpeg` required).
+- **Setup**: `uv sync --python 3.12`
+- **Smoke test** (run after any change to `tools/` or `tools/lib/`):
+  ```bash
+  .venv/bin/python tests/test_smoke.py
+  ```
+- **Scaffold a new video project**:
+  ```bash
+  .venv/bin/python tools/init_project.py <project-slug> --title "<Title>" --script render_main
+  ```
+- **Inspect video & verify framing** (contact sheet):
+  ```bash
+  .venv/bin/python tools/inspect_video.py <video.mp4> --grid /tmp/sheet.jpg --cols 4 --rows 3
+  ```
 
-## 2. 环境与常用命令
+## Repository Map
 
-```bash
-# 初始化或重建 Python 3.12 共享环境（自动内置 FFmpeg）
-uv sync --python 3.12
+- `tools/lib/` — Shared rendering engine (`incremental.py`, `ffmpeg_utils.py`, `media.py`, `fonts.py`, `compositing.py`, `audio_dsp.py`, `inpaint.py`, `spline_rig.py`, `cover_wall.py`). Full API index: `TOOLS.md`.
+- `tools/` — Reusable CLI utilities (`init_project.py`, `inspect_video.py`, `convert_to_h264.py`, `render_srt_subtitles.py`, film transitions, `md_to_pdf.py`).
+- `showcases/` — Parameterized, zero-asset-runnable templates (`--init-config` / `--config` / `--draft`).
+- `<project>/` — User-created project folders (`scripts/` and text `docs/` tracked; `raw/`, `assets/`, `output/` gitignored).
 
-# 运行冒烟测试（改动 tools/lib 或 tools/ 后必跑）
-.venv/bin/python tests/test_smoke.py
+## Coding & Rendering Conventions
 
-# 初始化一个新视频项目骨架
-.venv/bin/python tools/init_project.py <project-slug> --title "<项目名>" --script render_main
+- **Incremental & multi-core by default**: Wire new render scripts into `tools/lib/incremental.py` (`IncrementalRenderer`, `SegmentSpec`, `SegmentProgress`, `add_incremental_args`) so unchanged segments stay cached and both TTY and non-TTY logs show per-core `[Core k/N]` progress.
+- **CWD- & OS-independent**: Resolve paths with `lib.project_path(...)` and fonts with `lib.fonts` fallback helpers; never hardcode `C:\Windows\Fonts` or relative paths assuming repo root CWD.
+- **Resolution-independent layout**: Author coordinates in a canonical `1080p` virtual space scaled by `profile.scale` for `--draft`, `1080p`, and `4K`. Always validate pacing and framing in `--draft` before full-resolution renders.
+- **4K memory discipline**: A single `3840×2160` `float32` frame is ~100 MB. Apply local glows, ripples, sheens, and subtitle overlays in-place inside tight ROI bounding boxes (e.g. `blit_sprite_uint8`, `add_radial_glow_roi`) rather than allocating full-frame `float32` buffers per frame.
+- **FFmpeg performance**: Place `-ss` before `-i` for fast keyframe seeking; use `lib.ffmpeg_utils.resolve_encoder` for hardware-to-software fallback (QSV/VAAPI -> `libx264`/`libx265`).
 
-# 视频规格体检与审片拼图（Contact Sheet）
-.venv/bin/python tools/inspect_video.py <video.mp4> --grid /tmp/sheet.jpg --cols 4 --rows 3
-```
+## Boundaries
 
-## 3. 渲染脚本开发准则
-
-- **分段增量与多核进度条**：渲染脚本默认接入 `tools/lib/incremental.py`（`IncrementalRenderer`、`SegmentSpec`、`SegmentProgress`、`add_incremental_args`），按时间线分段缓存并支持 `--segments` 局部重渲；在 TTY 与非 TTY（日志/后台/CI）环境下均实时输出总进度与每核 `[Core k/N]` 进度。
-- **跨平台路径与字体**：文件路径通过 `lib.project_path(...)` 解析，字体通过 `lib.fonts` 自动跨平台探测与逐字回退，确保脚本在任意工作目录及 Linux/WSL/Windows 下均可运行。
-- **统一虚拟坐标系与草稿优先**：基于统一参考坐标系（如 `1080p`）编排布局，通过 `profile.scale` 无损缩放至 `--draft`、`1080p` 与 `4K`（含横竖双画幅安全区适配）；始终先以 `--draft` 验证构图与节奏，确认无误后再渲染高规格终版。
-- **Git 版本控制**：每次改动脚本及时提交，重要定稿打 `git tag`；需要回溯历史视觉效果时统一通过 Git 检出重渲，不通过复制大量 `*_v1.py` / `*_v2.py` 副本管理版本。
-
-## 4. 构图、运动与 4K 性能红线
-
-- **人物构图红线**：任何缩放、裁剪、分屏（如三联屏）、宽银幕遮幅或转场构图，严禁裁切人物半张脸或从颈部、下巴、额头生硬截断；渲染后优先使用 `tools/inspect_video.py --grid` 抽帧拼图核验。
-- **运动连续性与视觉对齐**：跨镜头连续运动元素优先使用连续样条与平滑姿态/速度曲线（参见 `tools/lib/spline_rig.py`），避免分段硬切坐标或低速航向跳变；触发式动效保持「触达 → 视觉/声学反馈 → 动画启动」的因果时序；跟随文本的装饰或光标应基于渲染后实测像素宽度动态计算偏移，不硬编码固定坐标。
-- **硬件利用与 4K 内存控制**：
-  - 优先启用多进程分段并行与硬件编码自动回退（QSV / VAAPI → `libx264`/`libx265`），解码长视频时将 FFmpeg `-ss` 置于 `-i` 前启用关键帧快寻；
-  - 4K 分辨率下单帧 `float32` 画布约占 100 MB，所有局部光晕、涟漪、扫光与字幕叠加必须在紧致 ROI 包围盒内原地合成（如 `blit_sprite_uint8`、`add_radial_glow_roi`），避免每帧分配全帧 `float32` 临时缓冲。
+- **Always**:
+  - Verify human framing with `tools/inspect_video.py --grid` after layout/crop/letterbox/triptych changes — never slice half a face or cut across the neck/chin/forehead.
+  - Run `.venv/bin/python tests/test_smoke.py` before finishing changes to `tools/` or `tools/lib/`.
+  - Use Git commits/tags for render script revisions.
+- **Ask First**:
+  - Before adding new third-party dependencies to `pyproject.toml`.
+  - When source footage aspect ratio makes avoiding face-cropping impossible (propose swapping footage or alternative framing first).
+  - Before making speed optimizations that noticeably reduce output visual quality.
+- **Never**:
+  - Commit media, binaries, fonts, or render caches (`*.mp4`, `*.wav`, `*.png`/`*.jpg` outside allowlisted assets, `.cache_*/`).
+  - Duplicate scripts as `*_v1.py`, `*_v2.py` to manage versions (use Git history instead).
+  - Leave single-threaded CPU bottlenecks in multi-segment renders when `IncrementalRenderer(..., workers=...)` applies.
