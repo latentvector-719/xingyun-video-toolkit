@@ -2,7 +2,7 @@
 
 > **涵盖视频**：共 3 支独立视频（`2026-12-19` 应援单曲先导预告片 · `2026-12-20` 全片先导预告片 · `2026-12-22` 生日特别企划正片）  
 > **出品**：星雲小工坊  
-> **说明**：本目录收录本期企划 3 支视频沉淀的 **7 套参数化合成、转场与封面排版脚本**（已脱敏）。全部脚本支持无外部素材直接跑通草稿、JSON 配置注入，视频类脚本统一接入分段哈希增量缓存及多核并行渲染。
+> **说明**：本目录收录本期企划 3 支视频终版实装沉淀的 **8 套参数化合成、转场、字幕与封面排版脚本**（已脱敏）。全部脚本支持无外部素材直接跑通草稿或示例，视频类脚本统一接入分段哈希增量缓存及多核并行渲染。
 
 ---
 
@@ -30,6 +30,7 @@
 | 6 | **16mm/35mm 胶片过场与放映机闪回** | [`make_projector_flashback.py`](../../tools/make_projector_flashback.py) / [`make_film_reel_transition.py`](../../tools/make_film_reel_transition.py) | 胶片齿孔滚动、门框抖动、漏光闪烁（Light Leak）、加速闪回叠化与机械快门音效 |
 | 7 | **粒子消散与磨砂玻璃气泡过场** | [`candle_starlight_transition.py`](candle_starlight_transition.py) | 暖光粒子消散转场 + 半透明磨砂 UI 气泡（含动态频谱波形条）+ 向心缩放汇聚过渡 |
 | 8 | **动态歌词字幕与竖排扫光合成** | [`cinematic_lyrics_subtitles.py`](cinematic_lyrics_subtitles.py) | 多配色预设 + 音频能量驱动辉光 + 线性扫光遮罩（Sweep Light）+ 横排 / 竖排双版式字幕 |
+| 9 | **4K60fps 源视频 SRT 字幕叠加引擎** | [`render_srt_subtitles.py`](../../tools/render_srt_subtitles.py) | FFmpeg `-ss` 快寻管道 + 原地 `uint8` ROI 合成 + 预乘 Alpha 斜体错切 + 传统右侧竖排混排 + 透传不叠字区间（Passthrough Ranges） |
 
 ---
 
@@ -128,4 +129,17 @@
 # 导出 JSON 自定义标题、排期与 2x2 平台网格，并支持真实底图与角落水印修复（--clean-corner-wm）
 .venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --init-config my_cover.json
 .venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --config my_cover.json --bg-image stage.jpg --logo logo.png -o cover.png --out-jpg cover.jpg
+```
+
+---
+
+### 8. 4K60fps 源视频 SRT 字幕叠加引擎（`tools/render_srt_subtitles.py`）
+![4K60fps 源视频 SRT 字幕叠加引擎](previews/srt_video_subtitles.gif)
+
+```bash
+# 无外部素材试跑演示（横排斜体 / 透传跳过 / 右侧传统竖排混排）
+.venv/bin/python tools/render_srt_subtitles.py --demo --draft --workers 3 -o /tmp/srt_demo.mp4
+
+# 为真实源视频叠加标准 .srt 字幕，并指定已有硬字幕/过场段纯透传不叠字
+.venv/bin/python tools/render_srt_subtitles.py --video input.mp4 --srt subs.srt --italic-deg 11 --passthrough "12.0-18.5,45.0-52.0" --workers 4 -o output_subbed.mp4
 ```

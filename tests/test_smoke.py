@@ -26,9 +26,15 @@ from lib import (
     IncrementalRenderer,
     SegmentProgress,
     SegmentSpec,
+    blit_sprite_uint8,
+    blur_sprite,
+    camera_shake,
+    chromatic_aberration,
     close_video_writer,
     convolve_hall_reverb,
+    draw_four_point_star,
     get_ffmpeg,
+    inpaint_bright_strokes,
     make_vignette,
     normalize_peak,
     open_video_writer,
@@ -37,6 +43,7 @@ from lib import (
     synth_riser,
     synth_sub_pulse,
     time_varying_lowpass,
+    to_sprite,
 )
 
 
@@ -61,9 +68,17 @@ def run_smoke_tests() -> None:
     img = render_gradient_text("测试星海", FONT_FLOW, 48, (255, 255, 255), (255, 200, 120))
     assert img.width > 50 and img.height > 20, "Gradient text render failed"
 
-    # 2. Vignette & audio DSP helpers
+    # 2. Vignette, optical compositing, inpaint & audio DSP helpers
     vig = make_vignette(128, 72)
     assert vig.shape == (72, 128, 1) and float(vig.max()) <= 1.001
+    star = draw_four_point_star(32, (255, 240, 220, 255))
+    spr = blur_sprite(to_sprite(star), 1.5)
+    canvas_u8 = np.full((72, 128, 3), 24, dtype=np.uint8)
+    blit_sprite_uint8(canvas_u8, spr, 64, 36, opacity=0.9)
+    ca = chromatic_aberration(canvas_u8, 2)
+    sh = camera_shake(ca, 1.5, -1.0)
+    cleaned = inpaint_bright_strokes(sh, (0, 36, 64, 128), diff_thresh=4.0)
+    assert cleaned.shape == canvas_u8.shape
     pulse = synth_sub_pulse(sr=8000, duration=0.25)
     riser = synth_riser(sr=8000, duration=0.25)
     filtered = time_varying_lowpass(pulse + riser, np.linspace(300.0, 3200.0, len(pulse)), sr=8000)

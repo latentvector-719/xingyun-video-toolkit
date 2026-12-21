@@ -19,8 +19,9 @@
 | `lib/ffmpeg_utils.py` | `get_ffmpeg`, `detect_hw_encoder`, `resolve_encoder`, `open_video_writer`, `close_video_writer`, `load_audio_mono`, `compute_audio_rms`, `concat_and_mux` | 内置 FFmpeg、QSV→`libx264`/`libx265` 自动回退、rawvideo 管道与 `-c:v copy` 无损拼接混音 |
 | `lib/media.py` | `VideoInfo`, `probe_video`, `probe_duration`, `extract_frames`, `load_audio_stereo`, `write_wav_stereo`, `make_vignette` | 媒体元信息探测、FFmpeg 快速抽帧、立体声读写、径向暗角遮罩 |
 | `lib/fonts.py` | `FONT_REG/BOLD/THIN/FLOW/KAI/BRUSH/WENKAI/YOZAI/SERIF_LIGHT/SYM`, `BUNDLED_BRUSH_FALLBACKS`, `pick_font`, `pick_system_font`, `get_font`, `has_glyph`, `font_for_char`, `shear_rgba_italic`, `render_text_image`, `render_gradient_text` | 跨平台字体探测、仓库内置零缺字回退链、无痕预乘 Alpha 斜切（`italic_deg`）与渐变艺术字渲染 |
-| `lib/compositing.py` | `Sprite`, `smoothstep`, `ease_out`, `ease_in_out`, `seg_progress`, `to_sprite`, `glow_sprite`, `scale_sprite`, `blit_sprite`, `tight_crop_rgba`, `load_logo_sprite`, `add_glow_points` | 缓动曲线、外发光与可调柔和暗底投影（`shadow_radius`/`shadow_strength`）Sprite 合成、透明 Logo 裁切、星尘发光粒子 |
+| `lib/compositing.py` | `Sprite`, `smoothstep`, `ease_out`, `ease_in_out`, `seg_progress`, `to_sprite`, `glow_sprite`, `scale_sprite`, `blit_sprite`, `blit_sprite_uint8`, `blur_sprite`, `chromatic_aberration`, `camera_shake`, `draw_four_point_star`, `tight_crop_rgba`, `load_logo_sprite`, `add_glow_points` | 缓动曲线、外发光与柔和暗底投影 Sprite、原地 `uint8` ROI 合成、预乘 Alpha 光学拉焦、RGB 色差、镜头微震、四角星与星尘粒子 |
 | `lib/audio_dsp.py` | `time_varying_lowpass`, `convolve_hall_reverb`, `synth_sub_pulse`, `synth_riser`, `normalize_peak` | 二阶串联时变低通滤波扫频、脉冲响应卷积混响尾音、低频下潜脉冲、上扫渐强音与峰值归一化限幅 |
+| `lib/inpaint.py` | `WatermarkCleaner`, `inpaint_bright_strokes` | 多帧暗场模板逆向合成去角标、局部中值差分亮笔触检测与 Telea 修复 |
 | `lib/cover_wall.py` | `CoverWallBackground`, `list_cover_images`, `covers_dir_fingerprint` | 专辑封面墙动态背景渲染 |
 
 ## 3. 全局通用 CLI 工具（`tools/`）
@@ -42,4 +43,8 @@
 .venv/bin/python tools/make_projector_flashback.py -o <out.mp4>
 .venv/bin/python tools/make_projector_transition_preview.py --v1 <a.mp4> --v2 <b.mp4> -o <out.mp4>
 .venv/bin/python tools/make_film_reel_transition.py --v1 <a.mp4> --v2 <b.mp4> --photos <dir> -o <out.mp4>
+
+# 6. 4K60fps 源视频 SRT 字幕高速叠加（支持斜体错切、右侧竖排与透传不叠字区间）
+.venv/bin/python tools/render_srt_subtitles.py --video <in.mp4> --srt <subs.srt> --italic-deg 11 --passthrough "12.0-18.5" -o <out.mp4>
+.venv/bin/python tools/render_srt_subtitles.py --demo --draft --workers 3 -o /tmp/srt_demo.mp4
 ```

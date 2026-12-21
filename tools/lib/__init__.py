@@ -21,6 +21,11 @@ from .compositing import (
     Sprite,
     add_glow_points,
     blit_sprite,
+    blit_sprite_uint8,
+    blur_sprite,
+    camera_shake,
+    chromatic_aberration,
+    draw_four_point_star,
     ease_in_out,
     ease_out,
     glow_sprite,
@@ -30,6 +35,10 @@ from .compositing import (
     smoothstep,
     tight_crop_rgba,
     to_sprite,
+)
+from .inpaint import (
+    WatermarkCleaner,
+    inpaint_bright_strokes,
 )
 from .cover_wall import (
     CoverWallBackground,
@@ -153,7 +162,15 @@ __all__ = [
     "glow_sprite",
     "scale_sprite",
     "blit_sprite",
+    "blit_sprite_uint8",
+    "blur_sprite",
+    "chromatic_aberration",
+    "camera_shake",
+    "draw_four_point_star",
     "add_glow_points",
+    # inpaint
+    "WatermarkCleaner",
+    "inpaint_bright_strokes",
     # cover_wall
     "CoverWallBackground",
     "list_cover_images",

@@ -2,6 +2,18 @@
 
 本项目采用语义化版本（Semantic Versioning），随星雲小工坊的视频项目实战持续沉淀与发布通用渲染工具。
 
+## [v1.6.0] - 2026-12-21
+
+### Added & Improved
+- **通用角标与亮笔触修复库（`tools/lib/inpaint.py`）**：
+  - 沉淀自终版预告片与封面管线，新增 `WatermarkCleaner`（多帧暗场采样逆向 Alpha 合成还原 + 边缘膨胀 Telea 修复）与 `inpaint_bright_strokes`（局部中值差分亮笔触掩膜提取与 Telea 修复），并重构 `poster_cover_composer.py` 直接复用。
+- **光学镜头与 4K 高速合成原语（`tools/lib/compositing.py`）**：
+  - 新增 `blit_sprite_uint8`（零全帧 `float32` 拷贝的原地 ROI 合成，面向 4K60fps 源视频叠加）、`blur_sprite`（预乘 Alpha 光学拉焦 Rack Focus）、`chromatic_aberration`（水平 RGB 通道色差）、`camera_shake`（亚像素镜头微震）与 `draw_four_point_star`（四角星芒几何生成），全部纳入 `tests/test_smoke.py` 校验。
+- **4K60fps 源视频 SRT 字幕高速叠加工具（`tools/render_srt_subtitles.py`）**：
+  - 沉淀自正片 4K60fps 字幕管线，支持 FFmpeg `-ss` 快寻管道解码、原地 `uint8` ROI 合成、预乘 Alpha 水平斜体错切、右侧传统竖排中英数字混排与 `--passthrough` 纯透传防叠字区间，附循环预览动图 `previews/srt_video_subtitles.gif`。
+- **长期公开规范补充（`AGENTS.md`）**：
+  - 明确仅沉淀最终发布视频实际采用的能力，未采纳的备选草稿不进入公开仓库。
+
 ## [v1.5.0] - 2026-12-21
 
 ### Added & Improved

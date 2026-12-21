@@ -2,9 +2,11 @@
 """通用视频合成、缓动函数、Sprite 发光/缩放/叠绘、Logo 紧致裁切与星尘粒子绘制。"""
 from __future__ import annotations
 
+import math
+
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 Sprite = tuple[np.ndarray, np.ndarray]  # (rgb float32 HxWx3 [0..255], alpha float32 HxWx1 [0..1])
 
@@ -186,3 +188,80 @@ def add_glow_points(
         g = cv2.GaussianBlur(g, (0, 0), gs) * (gs ** 2) * 2.2 * glow
         g = cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
         frame += np.clip(g, 0, 1.2)[..., None] * col
+
+
+def blur_sprite(spr: Sprite, sigma: float) -> Sprite:
+    """预乘 Alpha 高斯模糊（光学拉焦 Rack Focus），避免透明边缘发黑。"""
+    if sigma < 0.25:
+        return spr
+    rgb, a = spr
+    pm = cv2.GaussianBlur(rgb * a, (0, 0), sigma)
+    na = cv2.GaussianBlur(a[..., 0], (0, 0), sigma)[..., None]
+    nrgb = pm / np.maximum(na, 1e-4)
+    return nrgb.astype(np.float32), na.astype(np.float32)
+
+
+def blit_sprite_uint8(
+    frame_u8: np.ndarray,
+    spr: Sprite,
+    cx: float,
+    cy: float,
+    opacity: float = 1.0,
+    scale: float = 1.0,
+    bgr: bool = True,
+) -> None:
+    """将 Sprite 原地 ROI 混叠到 uint8 帧缓冲上（零全帧 float32 拷贝，适用于 4K60fps 源视频字幕叠加）。"""
+    if opacity <= 0.003:
+        return
+    H, W = frame_u8.shape[:2]
+    rgb, a = spr
+    h, w = a.shape[:2]
+    x0 = int(round(cx * scale - w / 2.0))
+    y0 = int(round(cy * scale - h / 2.0))
+    fx0, fy0 = max(0, x0), max(0, y0)
+    fx1, fy1 = min(W, x0 + w), min(H, y0 + h)
+    if fx1 <= fx0 or fy1 <= fy0:
+        return
+    sx0, sy0 = fx0 - x0, fy0 - y0
+    sa = a[sy0 : sy0 + (fy1 - fy0), sx0 : sx0 + (fx1 - fx0)] * float(opacity)
+    sc = rgb[sy0 : sy0 + (fy1 - fy0), sx0 : sx0 + (fx1 - fx0)]
+    if bgr:
+        sc = sc[..., ::-1]
+    roi = frame_u8[fy0:fy1, fx0:fx1].astype(np.float32)
+    roi += (sc - roi) * sa
+    frame_u8[fy0:fy1, fx0:fx1] = np.clip(roi, 0.0, 255.0).astype(np.uint8)
+
+
+def chromatic_aberration(frame: np.ndarray, shift_px: int = 3) -> np.ndarray:
+    """水平 RGB/BGR 通道分离色差（Chromatic Aberration）。"""
+    if shift_px <= 0:
+        return frame
+    out = frame.copy()
+    out[:, shift_px:, 2] = frame[:, :-shift_px, 2]
+    out[:, :-shift_px, 0] = frame[:, shift_px:, 0]
+    return out
+
+
+def camera_shake(frame: np.ndarray, dx: float, dy: float) -> np.ndarray:
+    """亚像素级镜头微震位移（边界像素复制填充，避免黑边）。"""
+    if abs(dx) < 0.1 and abs(dy) < 0.1:
+        return frame
+    h, w = frame.shape[:2]
+    mat = np.array([[1.0, 0.0, float(dx)], [0.0, 1.0, float(dy)]], dtype=np.float32)
+    return cv2.warpAffine(frame, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
+def draw_four_point_star(size: int, fill_rgba: tuple[int, int, int, int]) -> Image.Image:
+    """生成四角星芒 RGBA 图像（用于标题装饰线锚点与画框高光）。"""
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c = (size - 1) / 2.0
+    r_out = size * 0.46
+    r_in = size * 0.11
+    pts = []
+    for i in range(8):
+        ang = i * math.pi / 4.0 - math.pi / 2.0
+        r = r_out if i % 2 == 0 else r_in
+        pts.append((c + math.cos(ang) * r, c + math.sin(ang) * r))
+    d.polygon(pts, fill=fill_rgba)
+    return img

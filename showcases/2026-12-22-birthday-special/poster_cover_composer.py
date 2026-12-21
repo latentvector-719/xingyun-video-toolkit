@@ -33,7 +33,7 @@ _TOOLS_DIR = os.path.join(os.path.dirname(os.path.dirname(_THIS_DIR)), "tools")
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 
-from lib import FONT_BOLD, FONT_FLOW, FONT_KAI, FONT_REG, FONT_SERIF_LIGHT, pick_system_font
+from lib import FONT_BOLD, FONT_FLOW, FONT_KAI, FONT_REG, FONT_SERIF_LIGHT, inpaint_bright_strokes, pick_system_font
 
 W, H = 1920, 1080
 TITLE_FONT_PATH = pick_system_font(["STXINGKA.TTF", "JasonHandwriting2.ttf"], FONT_KAI)
@@ -97,14 +97,7 @@ def _prepare_backdrop(bg_image: str | None, theme: str, clean_corner_wm: bool = 
         sh, sw = im.shape[:2]
         if clean_corner_wm:
             # 局部中值滤波差分检测角落亮水印并执行 Telea 修复
-            wy1 = int(round(sh * 0.145))
-            wx0 = int(round(sw * 0.815))
-            roi = im[0:wy1, wx0:sw]
-            gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY).astype(np.float32)
-            bg_est = cv2.cvtColor(cv2.medianBlur(roi, 31), cv2.COLOR_BGR2GRAY).astype(np.float32)
-            mask = ((gray - bg_est) > 5.0).astype(np.uint8) * 255
-            mask = cv2.dilate(mask, np.ones((5, 5), np.uint8), iterations=1)
-            im[0:wy1, wx0:sw] = cv2.inpaint(roi, mask, 5, cv2.INPAINT_TELEA)
+            inpaint_bright_strokes(im, (0, int(round(sh * 0.145)), int(round(sw * 0.815)), sw), diff_thresh=5.0, in_place=True)
 
         scale = max(W / float(sw), H / float(sh)) * 1.06
         nw, nh = int(round(sw * scale)), int(round(sh * scale))
