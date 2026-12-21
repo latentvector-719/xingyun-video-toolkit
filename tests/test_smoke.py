@@ -20,19 +20,28 @@ if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
 from lib import (
+    ButterflyWingRig,
+    ContinuousSplineTrack,
     FONT_BOLD,
     FONT_FLOW,
     FONT_REG,
+    HoverOscillation,
     IncrementalRenderer,
     SegmentProgress,
     SegmentSpec,
+    SplineKeyframe,
+    apply_camera_bg,
+    apply_diagonal_sheen_roi,
     blit_sprite_uint8,
     blur_sprite,
+    cam_blit,
+    cam_focus,
     camera_shake,
     chromatic_aberration,
     close_video_writer,
     convolve_hall_reverb,
     draw_four_point_star,
+    draw_touch_ripple_roi,
     get_ffmpeg,
     inpaint_bright_strokes,
     make_vignette,
@@ -40,10 +49,15 @@ from lib import (
     open_video_writer,
     probe_video,
     render_gradient_text,
+    rotate_sprite_rgba,
+    synth_card_flip_swish,
+    synth_celesta_bell,
+    synth_corridor_flythrough,
     synth_riser,
     synth_sub_pulse,
     time_varying_lowpass,
     to_sprite,
+    warp_sprite_3d_y,
 )
 
 
@@ -85,6 +99,32 @@ def run_smoke_tests() -> None:
     reverb = convolve_hall_reverb(filtered[:400], sr=8000, ir_duration=0.3)
     normed = normalize_peak(reverb * 5.0, target_peak=0.95)
     assert filtered.shape == pulse.shape and float(np.abs(normed).max()) <= 0.951
+
+    # 2b. 3D spline rig, S¹ geodesic heading smoothness, 2.5D camera & UI foley DSP
+    bell = synth_celesta_bell(sr=8000, duration=0.2)
+    swish = synth_card_flip_swish(sr=8000, duration=0.2)
+    corridor_sfx = synth_corridor_flythrough(sr=8000, duration=0.5)
+    assert bell.shape == (1600, 2) and swish.shape == (1600, 2) and corridor_sfx.shape == (4000, 2)
+
+    trk = ContinuousSplineTrack(
+        [
+            SplineKeyframe(0.0, 20.0, 50.0, 64.0, rest_heading=45.0, stop=True),
+            SplineKeyframe(0.5, 64.0, 36.0, 68.0, rest_heading=90.0),
+            SplineKeyframe(1.0, 110.0, 24.0, 60.0, rest_heading=75.0),
+        ],
+        [HoverOscillation(0.1, 0.4, amp_x=6.0, amp_y=4.0)],
+    )
+    heads = [trk.sample(k / 60.0).heading_deg for k in range(61)]
+    assert max(abs(heads[i + 1] - heads[i]) for i in range(60)) < 4.5, "Spline heading rate limit violated"
+
+    frame_f = apply_camera_bg(np.full((72, 128, 3), 240.0, dtype=np.float32), *cam_focus(1.12, 48.0, 30.0, 64.0, 36.0), scale=1.0)
+    w_spr = rotate_sprite_rgba(warp_sprite_3d_y(spr, 0.45), 15.0)
+    cam_blit(frame_f, w_spr, 64.0, 36.0, 1.05, 0.0, 0.0, 64.0, 36.0, scale=1.0)
+    apply_diagonal_sheen_roi(frame_f, 64.0, 36.0, 40.0, 40.0, 0.5, scale=1.0)
+    draw_touch_ripple_roi(frame_f, 64.0, 36.0, 0.4, scale=1.0, max_r_v=28.0)
+    rig = ButterflyWingRig(tex_size=84)
+    rig.draw_track(frame_f, trk, 0.5, scale=1.0)
+    assert frame_f.shape == (72, 128, 3)
 
     # 3. 2-core IncrementalRenderer + probe_video + inspect_video contact sheet
     with tempfile.TemporaryDirectory(prefix="xingyun_smoke_") as d:

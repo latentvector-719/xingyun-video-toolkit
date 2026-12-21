@@ -2,6 +2,21 @@
 
 本项目采用语义化版本（Semantic Versioning），随星雲小工坊的视频项目实战持续沉淀与发布通用渲染工具。
 
+## [v1.7.0] - 2026-12-21
+
+### Added & Improved
+- **全连续 $C^2$ 样条轨迹与真 3D 双翼引导物引擎（`tools/lib/spline_rig.py`）**：
+  - 沉淀自 4K60fps 线上工坊交互导览宣传片，新增 `ContinuousSplineTrack`（240Hz 时间加权三次 Hermite 样条、`stop=True` 驻点蓄力非线性加速离场、宏观飞行与局部 `HoverOscillation` 悬停微浮解耦、$S^1$ 测地展开角速度限幅与零相位高斯滤波、连续积分拍翅相位）与 `ButterflyWingRig`（矢量预烘焙双翼、亚像素偶数包围盒真 3D 铰链透视投影、固定背视层序消除 Z-fighting、恒定世界出生时间戳星尘尾迹），以及 4K 零全帧拷贝的 `add_radial_glow_roi` 与 `draw_touch_ripple_roi`。
+- **2.5D 虚拟镜头视差运镜、3D 翻牌与微交互音效扩展（`tools/lib/compositing.py` & `tools/lib/audio_dsp.py`）**：
+  - `compositing.py` 新增 `cam_focus`（大特写切入 → 零跳变平滑拉远归中）、`cam_project`、`cam_blit`、`apply_camera_bg`、`warp_sprite_3d_y`（预乘 Alpha 绕 Y 轴 3D 透视翻牌与余弦明暗）、`rotate_sprite_rgba` 与 `apply_diagonal_sheen_roi`；
+  - `audio_dsp.py` 新增 `synth_celesta_bell`（钢片琴/琉璃触碰泛音）、`synth_card_flip_swish`（纸牌翻转空气擦掠拟音）与 `synth_corridor_flythrough`（空间长廊和弦垫音与立体声多普勒气流），全部纳入 `tests/test_smoke.py` 自动化校验。
+- **新增交互导览宣传片期数目录与 3 套横竖同源脱敏模板（[`showcases/2026-12-21-interactive-atelier-promo/`](showcases/2026-12-21-interactive-atelier-promo/README.md)）**：
+  - `butterfly_guided_ui_showcase.py`：3D 飞蝶导览、`Touch → Ripple → +0.18s Animation` 因果涟漪翻卡与票根滑入、点触起转黑胶唱盘及古铜金 Alpha 混合高对比同心声波圆环（附 `previews/butterfly_guided_ui_showcase.gif`）；
+  - `dual_aspect_voyage_stack.py`：单一连续浮动镜头下的叠牌海报滑入与 GPS 坐标卡全连续交叉叠化，单时间线自适应 `16:9` 与 `9:16`（附 `previews/dual_aspect_voyage_stack.gif`）；
+  - `ripple_cascade_to_3d_corridor.py`：沿时间轴纵列依次点出涟漪逐一唤出创作者名牌 + 零点击飞行途中 2D 名牌原位内倾 `64°` 升维为 3D 走廊立牌并同轴衔接星海画碑与星盘拱门 + 实测文本宽度贴合搜索框光标落版（附 `previews/ripple_cascade_to_3d_corridor.gif`）。
+- **AI 协同与动态视觉规范升级（`AGENTS.md`）**：
+  - 新增第 7 节「交互叙事编排、运动连续性与横竖同源 4K 协同规范」，系统沉淀因果交互时序、$S^1$ 测地姿态防闪动、零点击 2D→3D 升维、动态测宽对齐及 4K 局部 ROI 内存带宽准则。
+
 ## [v1.6.0] - 2026-12-21
 
 ### Added & Improved

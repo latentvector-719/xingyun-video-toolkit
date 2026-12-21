@@ -44,6 +44,7 @@
 | 发布日期 | 视频作品 | 特效导览与脚本入口 | 收录模块 |
 | :---: | :--- | :--- | :--- |
 | **2026-12-22** | **2026 生日特别企划 · 正片** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md#三2026-生日特别企划正片2026-12-22) | 滚屏片尾与粒子汇聚、16mm/35mm 胶片过场与放映机闪回、粒子消散与磨砂气泡过场、动态歌词字幕与竖排扫光、4K60fps 源视频 SRT 字幕叠加 |
+| **2026-12-21** | **线上创意工坊交互导览宣传片（横竖双版 4K60fps）** | [`showcases/2026-12-21-interactive-atelier-promo/`](showcases/2026-12-21-interactive-atelier-promo/README.md) | 真 3D 飞蝶导览与因果涟漪 UI 交互（含点触起转黑胶与古铜金同心圆）、一镜连贯叠牌画廊横竖同源运镜、时间轴纵列涟漪唤醒与零点击飞行中 `2D → 3D` 星海长廊穿梭 |
 | **2026-12-20** | **2026 生日特别企划 · 全片先导预告片** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md#二全片先导预告片2026-12-20) | 2.39:1 宽银幕节拍硬切与三联屏、16:9 预告片封面排版合成 |
 | **2026-12-18** | **2026 生日特别企划 · 应援单曲先导预告片** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md#一应援单曲先导预告片2026-12-18) | 16:9 全画幅单曲先导预告（光晕叠化 + 时变低通滤波 + 卷积混响留白）、16:9 预告片封面排版合成 |
 
@@ -51,6 +52,9 @@
 
 | 效果预览 | 模块名称与技术说明 |
 | :---: | :--- |
+| ![真 3D 飞蝶导览与因果涟漪 UI 交互合成模板](showcases/2026-12-21-interactive-atelier-promo/previews/butterfly_guided_ui_showcase.gif) | **[真 3D 飞蝶导览与因果涟漪 UI 交互合成模板](showcases/2026-12-21-interactive-atelier-promo/butterfly_guided_ui_showcase.py)**<br>240Hz 三次 Hermite 样条 + S¹ 测地姿态滤波真 3D 双翼飞蝶 + `Touch → Ripple → +0.18s Animation` 因果涟漪翻卡与票根滑入 + 点触起转黑胶唱盘与古铜金 Alpha 同心声波圆环（支持 `16:9` & `9:16`） |
+| ![时间轴纵列涟漪唤醒与零点击飞行中 2D->3D 星海长廊穿梭模板](showcases/2026-12-21-interactive-atelier-promo/previews/ripple_cascade_to_3d_corridor.gif) | **[时间轴纵列涟漪唤醒与零点击飞行中 2D→3D 星海长廊穿梭模板](showcases/2026-12-21-interactive-atelier-promo/ripple_cascade_to_3d_corridor.py)**<br>沿时间轴纵列依次点出上行泛音涟漪逐一唤出名牌 + 零点击飞行途中 2D 名牌原位内倾 `64°` 升维为 3D 走廊立牌（含镜面倒影）+ 同轴衔接悬浮艺术画碑与星盘拱门 + 实测字宽贴合光标落版 |
+| ![一镜连贯叠牌画廊与横竖同源视差运镜模板](showcases/2026-12-21-interactive-atelier-promo/previews/dual_aspect_voyage_stack.gif) | **[一镜连贯叠牌画廊与横竖同源视差运镜模板](showcases/2026-12-21-interactive-atelier-promo/dual_aspect_voyage_stack.py)**<br>单一连续浮动镜头（消除每屏重置缩放顿挫）+ 飞蝶点触触发叠牌滑入与 GPS 坐标信息卡全连续交叉叠化（`16:9` 双栏 / `9:16` 居中安全区同源） |
 | ![五段式滚屏片尾与粒子汇聚](showcases/2026-12-22-birthday-special/previews/end_credits_starlight.gif) | **[五段式滚屏片尾与粒子汇聚](showcases/2026-12-22-birthday-special/end_credits_starlight.py)**<br>开场渐显 + 中心焦段高亮滚屏演职员表 + 粒子向心汇聚字效 + 落版 Logo 合成（支持封面墙背景与 BGM 自动淡入淡出） |
 | ![16mm/35mm 胶片过场与放映机闪回](showcases/2026-12-22-birthday-special/previews/film_projector_transition.gif) | **[16mm/35mm 胶片过场与放映机闪回](tools/make_projector_flashback.py)**<br>胶片齿孔滚动、门框抖动、漏光闪烁（Light Leak）与逐帧加速闪回叠化，内置机械快门音效合成 |
 | ![粒子消散与磨砂玻璃气泡过场](showcases/2026-12-22-birthday-special/previews/candle_starlight_transition.gif) | **[粒子消散与磨砂玻璃气泡过场](showcases/2026-12-22-birthday-special/candle_starlight_transition.py)**<br>暖光粒子消散转场 + 半透明磨砂 UI 气泡（含动态频谱波形条）+ 向心缩放汇聚过渡 |
@@ -70,8 +74,9 @@
   - `ffmpeg_utils.py`：内置 FFmpeg（无需全局安装）、Intel QSV 硬件加速探测与 `libx264`/`libx265` 自动回退、rawvideo 管道与混音；
   - `media.py`：零 `ffprobe` 视频元数据探测、FFmpeg 快寻抽帧、立体声读写、径向暗角遮罩；
   - `fonts.py`：跨平台字体目录探测（Windows / WSL / Linux + `tools/fonts/`）、逐字缺字防豆腐块回退、纵向渐变艺术字渲染；
-  - `compositing.py` & `cover_wall.py`：缓动曲线、外发光与柔和投影 Sprite、原地 `uint8` ROI 合成、预乘 Alpha 光学拉焦、RGB 色差、镜头微震、透明 Logo 紧致裁切、星尘发光粒子与专辑封面墙动态背景；
-  - `audio_dsp.py`：二阶串联时变低通滤波扫频（Filter Sweep）、FFT 脉冲响应卷积混响尾音、低频音高下潜脉冲、上扫渐强音与峰值归一化限幅；
+  - `compositing.py` & `cover_wall.py`：缓动曲线、外发光与柔和投影 Sprite、2.5D 视差对焦运镜（`cam_focus`/`cam_blit`）、预乘 Alpha 3D 绕 Y 轴翻牌、局部 ROI 斜向扫光、原地 `uint8` ROI 合成、光学拉焦、RGB 色差、镜头微震与专辑封面墙动态背景；
+  - `spline_rig.py`：240Hz 三次 Hermite 样条轨迹、宏观飞行与局部悬停解耦、$S^1$ 测地角速度限幅姿态滤波、真 3D 铰链双翼引导飞蝶、恒定出生时刻星尘尾迹与局部 ROI 双环触碰涟漪；
+  - `audio_dsp.py`：二阶串联时变低通滤波扫频（Filter Sweep）、FFT 脉冲响应卷积混响尾音、低频音高下潜脉冲、上扫渐强音、钢片琴触碰泛音、纸牌翻转擦掠与 3D 走廊多普勒穿梭音效合成；
   - `inpaint.py`：多帧暗场模板逆向合成去角标、局部中值差分亮笔触检测与 Telea 修复。
 - **按期收录的作品特效目录（`showcases/`）**
   - 按视频发布日期与期数组织（如 `showcases/2026-12-22-birthday-special/`），每期附带导览 `README.md` 与该期独有的脱敏参数化脚本，方便观众直达同款效果。

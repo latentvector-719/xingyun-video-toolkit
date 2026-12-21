@@ -147,3 +147,79 @@ def normalize_peak(stereo: np.ndarray, target_peak: float = 0.95) -> np.ndarray:
     if peak > float(target_peak) and peak > 1e-8:
         return (arr * (float(target_peak) / peak)).astype(np.float32)
     return arr.astype(np.float32)
+
+
+def synth_celesta_bell(
+    sr: int = 48000,
+    freq: float = 1046.5,
+    duration: float = 0.45,
+    gain: float = 0.20,
+    pan: float = 0.0,
+) -> np.ndarray:
+    """合成清透钢片琴/琉璃触碰泛音（基频 + 二/三次谐波 + 柔和瞬态气音），适用于触碰涟漪与时间轴逐级点亮。"""
+    n = max(1, int(round(duration * sr)))
+    t = np.arange(n, dtype=np.float32) / float(sr)
+    att = 1.0 - np.exp(-t * 260.0)
+    sig = (
+        0.65 * np.sin(2.0 * np.pi * float(freq) * t) * np.exp(-t * 7.5)
+        + 0.24 * np.sin(2.0 * np.pi * float(freq) * 2.0 * t + 0.4) * np.exp(-t * 13.0)
+        + 0.11 * np.sin(2.0 * np.pi * float(freq) * 3.01 * t + 1.1) * np.exp(-t * 21.0)
+    ) * att * float(gain)
+    theta = (np.clip(float(pan), -1.0, 1.0) + 1.0) * (np.pi * 0.25)
+    return np.stack([sig * np.cos(theta), sig * np.sin(theta)], axis=1).astype(np.float32)
+
+
+def synth_card_flip_swish(
+    sr: int = 48000,
+    duration: float = 0.28,
+    gain: float = 0.18,
+    seed: int = 719,
+) -> np.ndarray:
+    """合成纸牌/票根翻转轻盈空气擦掠拟音（带窄带平滑噪声包络与纸缘轻弹瞬态）。"""
+    n = max(1, int(round(duration * sr)))
+    t = np.arange(n, dtype=np.float32) / float(sr)
+    u = t / max(1e-4, float(duration))
+    rng = np.random.default_rng(seed)
+    noise = rng.normal(0.0, 1.0, n).astype(np.float32)
+    smooth = np.convolve(noise, np.hanning(19).astype(np.float32) / 9.5, mode="same")
+    hipass = noise - np.convolve(noise, np.ones(11, dtype=np.float32) / 11.0, mode="same")
+    env = (np.sin(np.pi * np.clip(u, 0.0, 1.0)) ** 1.7) * np.exp(-u * 0.8)
+    snap = np.sin(2.0 * np.pi * 420.0 * t) * np.exp(-t * 75.0) * 0.22
+    sig = ((0.55 * smooth + 0.45 * hipass) * env + snap) * float(gain)
+    return np.stack([sig * 0.96, sig * 1.04], axis=1).astype(np.float32)
+
+
+def synth_corridor_flythrough(
+    sr: int = 48000,
+    duration: float = 4.2,
+    gain: float = 0.20,
+    seed: int = 2026,
+) -> np.ndarray:
+    """合成 2D->3D 空间长廊穿梭和弦垫音与立体声多普勒气流掠过声。"""
+    n = max(1, int(round(duration * sr)))
+    t = np.arange(n, dtype=np.float32) / float(sr)
+    u = t / max(1e-4, float(duration))
+    env_pad = (np.sin(np.pi * np.clip(u, 0.0, 1.0)) ** 0.85)
+    chord = (
+        0.34 * np.sin(2.0 * np.pi * 220.0 * t)
+        + 0.26 * np.sin(2.0 * np.pi * 329.63 * t + 0.3)
+        + 0.22 * np.sin(2.0 * np.pi * 440.0 * t + 0.7)
+        + 0.18 * np.sin(2.0 * np.pi * 659.25 * (1.0 + 0.015 * u) * t + 1.2)
+    ) * env_pad
+
+    rng = np.random.default_rng(seed)
+    air = np.convolve(rng.normal(0.0, 1.0, n).astype(np.float32), np.hanning(31).astype(np.float32) / 15.5, mode="same")
+    doppler = np.zeros((n, 2), dtype=np.float32)
+    for k, frac in enumerate((0.24, 0.46, 0.68, 0.88)):
+        dt_k = (u - frac) / 0.085
+        burst = np.exp(-0.5 * (dt_k * dt_k)) * air * 0.55
+        if k % 2 == 0:
+            doppler[:, 0] += burst * 1.15
+            doppler[:, 1] += burst * 0.55
+        else:
+            doppler[:, 0] += burst * 0.55
+            doppler[:, 1] += burst * 1.15
+
+    left = (chord * 0.62 + doppler[:, 0]) * float(gain)
+    right = (chord * 0.62 + doppler[:, 1]) * float(gain)
+    return np.stack([left, right], axis=1).astype(np.float32)

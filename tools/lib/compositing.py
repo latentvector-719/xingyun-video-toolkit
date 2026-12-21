@@ -265,3 +265,171 @@ def draw_four_point_star(size: int, fill_rgba: tuple[int, int, int, int]) -> Ima
         pts.append((c + math.cos(ang) * r, c + math.sin(ang) * r))
     d.polygon(pts, fill=fill_rgba)
     return img
+
+
+def cam_focus(
+    zoom: float,
+    focus_x: float,
+    focus_y: float,
+    pivot_x: float,
+    pivot_y: float,
+    extra_dx: float = 0.0,
+    extra_dy: float = 0.0,
+) -> tuple[float, float, float]:
+    """2.5D 虚拟镜头特写对焦解算（Macro Close-up -> Pull-back Reveal）。
+
+    当 zoom > 1.0 时平滑锚定至焦点 (focus_x, focus_y)，当 zoom 回到 1.0 时自动零跳变归中至 (pivot_x, pivot_y)。
+    """
+    cam_dx = -(focus_x - pivot_x) * (zoom - 1.0) + extra_dx
+    cam_dy = -(focus_y - pivot_y) * (zoom - 1.0) + extra_dy
+    return zoom, cam_dx, cam_dy
+
+
+def cam_project(
+    cx: float,
+    cy: float,
+    cam_zoom: float,
+    cam_dx: float,
+    cam_dy: float,
+    pivot_x: float,
+    pivot_y: float,
+    *,
+    depth: float = 1.0,
+) -> tuple[float, float, float]:
+    """将虚拟坐标按镜头中心与视差深度 depth 投影，返回 (out_x, out_y, elem_zoom)。"""
+    ez = 1.0 + (cam_zoom - 1.0) * depth
+    ox = pivot_x + (cx - pivot_x) * ez + cam_dx * depth
+    oy = pivot_y + (cy - pivot_y) * ez + cam_dy * depth
+    return ox, oy, ez
+
+
+def cam_blit(
+    frame: np.ndarray,
+    spr: Sprite,
+    cx: float,
+    cy: float,
+    cam_zoom: float,
+    cam_dx: float,
+    cam_dy: float,
+    pivot_x: float,
+    pivot_y: float,
+    *,
+    opacity: float = 1.0,
+    scale: float = 1.0,
+    depth: float = 1.0,
+    extra_scale: float = 1.0,
+) -> None:
+    """结合 2.5D 虚拟镜头缩放与视差深度叠绘 Sprite。"""
+    if opacity <= 0.003:
+        return
+    ox, oy, ez = cam_project(cx, cy, cam_zoom, cam_dx, cam_dy, pivot_x, pivot_y, depth=depth)
+    tot_s = ez * extra_scale
+    s_spr = spr if abs(tot_s - 1.0) < 0.003 else scale_sprite(spr, tot_s)
+    blit_sprite(frame, s_spr, ox, oy, opacity=opacity, scale=scale)
+
+
+def apply_camera_bg(
+    bg: np.ndarray,
+    cam_zoom: float,
+    cam_dx: float,
+    cam_dy: float,
+    scale: float,
+    *,
+    parallax: float = 0.40,
+) -> np.ndarray:
+    """对底图施加柔和视差缩放与平移（自动钳制平移余量防止漏黑边）。"""
+    h, w = bg.shape[:2]
+    z = 1.0 + max(0.0, (cam_zoom - 1.0) * parallax) + 0.025
+    tx = cam_dx * scale * parallax
+    ty = cam_dy * scale * parallax
+    max_tx = (z - 1.0) * w * 0.48
+    max_ty = (z - 1.0) * h * 0.48
+    tx = float(np.clip(tx, -max_tx, max_tx))
+    ty = float(np.clip(ty, -max_ty, max_ty))
+    M = np.array(
+        [
+            [z, 0.0, (1.0 - z) * w * 0.5 + tx],
+            [0.0, z, (1.0 - z) * h * 0.5 + ty],
+        ],
+        dtype=np.float32,
+    )
+    return cv2.warpAffine(bg, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+
+
+def warp_sprite_3d_y(spr: Sprite, angle_rad: float, perspective: float = 0.0014) -> Sprite:
+    """对卡片 Sprite 施加预乘 Alpha 绕 Y 轴真 3D 透视翻转与余弦光影衰减。"""
+    rgb, a = spr
+    h, w = a.shape[:2]
+    c = math.cos(angle_rad)
+    s = math.sin(angle_rad)
+    if abs(c) < 0.015:
+        return np.zeros((h, 2, 3), dtype=np.float32), np.zeros((h, 2, 1), dtype=np.float32)
+
+    hw, hh = w * 0.5, h * 0.5
+    src_pts = np.array([[0, 0], [w, 0], [w, h], [0, h]], dtype=np.float32)
+    dst_pts = []
+    for x, y in ((-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)):
+        x3 = x * c
+        z3 = x * s
+        f = 1.0 / (1.0 + z3 * perspective)
+        dst_pts.append([hw + x3 * f, hh + y * f])
+    M = cv2.getPerspectiveTransform(src_pts, np.array(dst_pts, dtype=np.float32))
+    pm = rgb * a
+    w_pm = cv2.warpPerspective(pm, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+    w_a = cv2.warpPerspective(a[..., 0], M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0.0)
+    w_a = np.clip(w_a, 0.0, 1.0)[..., None]
+    nrgb = w_pm / np.maximum(w_a, 1e-4)
+    shade = 0.80 + 0.20 * abs(c)
+    return (nrgb * shade).astype(np.float32), w_a.astype(np.float32)
+
+
+def rotate_sprite_rgba(spr: Sprite, angle_deg: float) -> Sprite:
+    """预乘 Alpha 任意角度平滑旋转 Sprite（适用于黑胶唱盘与扇形展卡，无黑边锯齿）。"""
+    if abs(angle_deg) < 0.05:
+        return spr
+    rgb, a = spr
+    h, w = a.shape[:2]
+    M = cv2.getRotationMatrix2D((w * 0.5, h * 0.5), angle_deg, 1.0)
+    pm = rgb * a
+    w_pm = cv2.warpAffine(pm, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+    w_a = cv2.warpAffine(a[..., 0], M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0.0)
+    w_a = np.clip(w_a, 0.0, 1.0)[..., None]
+    nrgb = w_pm / np.maximum(w_a, 1e-4)
+    return nrgb.astype(np.float32), w_a.astype(np.float32)
+
+
+def apply_diagonal_sheen_roi(
+    frame: np.ndarray,
+    cx: float,
+    cy: float,
+    bw: float,
+    bh: float,
+    progress: float,
+    scale: float,
+    *,
+    color: tuple[int, int, int] = (250, 235, 198),
+    intensity: float = 0.26,
+    band_width_frac: float = 0.22,
+) -> None:
+    """在目标矩形局部 ROI 内叠加斜向烫金高光扫光（4K 零全帧内存开销）。"""
+    if progress <= -0.25 or progress >= 1.25 or intensity <= 0.005:
+        return
+    H, W = frame.shape[:2]
+    x0 = max(0, int(round((cx - bw * 0.5) * scale)))
+    y0 = max(0, int(round((cy - bh * 0.5) * scale)))
+    x1 = min(W, int(round((cx + bw * 0.5) * scale)))
+    y1 = min(H, int(round((cy + bh * 0.5) * scale)))
+    if x1 <= x0 or y1 <= y0:
+        return
+    rw, rh = x1 - x0, y1 - y0
+    xs = np.linspace(0.0, 1.0, rw, dtype=np.float32)[None, :]
+    ys = np.linspace(0.0, 1.0, rh, dtype=np.float32)[:, None]
+    diag = xs * 0.78 + ys * 0.22
+    dist = (diag - progress) / max(0.04, band_width_frac)
+    band = np.exp(-(dist * dist) * 3.5) * float(intensity)
+    ex = np.minimum(xs, 1.0 - xs) * 14.0
+    ey = np.minimum(ys, 1.0 - ys) * 14.0
+    edge = np.clip(np.minimum(ex, ey), 0.0, 1.0)
+    band = (band * edge)[..., None]
+    col = np.array(color, dtype=np.float32)[None, None, :]
+    frame[y0:y1, x0:x1] = np.clip(frame[y0:y1, x0:x1] + col * band, 0.0, 255.0)
