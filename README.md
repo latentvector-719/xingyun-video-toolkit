@@ -1,10 +1,36 @@
-# xingyun-video-toolkit（星雲小工坊 Video-as-Code 视频渲染工具库）
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
+    <img alt="星云小工坊 Logo" src="assets/logo-light.png" width="190">
+  </picture>
 
-一套基于 Python + OpenCV + Pillow + FFmpeg 的 **Video-as-Code（代码即视频工程）** 开源工具库与渲染基础引擎，由星雲小工坊在实际视频制作项目中持续沉淀与迭代。
+  <h1>xingyun-video-toolkit</h1>
+
+  <p><b>星云小工坊 · Video-as-Code 视频渲染工具库</b></p>
+
+  <p><i>飞黄如星，潇洒凌雲 · 星辰大海，为雲而来 · 玫瑰星云，永不凋零</i></p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white" alt="Python 3.12+">
+    <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
+    <img src="https://img.shields.io/badge/Workflow-Video--as--Code-blueviolet" alt="Video-as-Code">
+  </p>
+</div>
+
+一套基于 Python + OpenCV + Pillow + FFmpeg 的 **Video-as-Code（代码即视频工程）** 开源工具库与渲染基础引擎，沉淀自 **星云小工坊** 的实际视频制作项目。
+
+## ✨ 关于星云小工坊
+
+**星云小工坊**（全平台同名）是由歌手 **黄霄雲** 的粉丝（**魔星**）自发组成的**非官方**粉丝创作团队。
+
+我们以线上“小工坊”的方式用爱发电，围绕黄霄雲的音乐作品、舞台现场与重要纪念节点，持续进行视频剪辑、视觉包装与特效创作。在一次次打磨成片的过程中，我们将复用度高的多核渲染引擎、转场动效与脱敏特效模板开源于此，希望能让更多同好与创作者用代码复现光影。
+
+> *声明：星云小工坊及本仓库均为粉丝自发维护的非官方非商用项目，不代表艺人及官方立场。*
 
 ## 🎬 按视频期数找同款特效（Showcases）
 
-如果你在星雲小工坊发布的某期视频中看到了喜欢的片尾、转场、预告片或字幕动效，可直接按期进入对应目录查看效果清单并获取脱敏可复现脚本（总览见 [`showcases/README.md`](showcases/README.md)）：
+如果你在星云小工坊发布的某期视频中看到了喜欢的片尾、转场、预告片或字幕动效，可直接按期进入对应目录查看效果清单并获取脱敏可复现脚本（总览见 [`showcases/README.md`](showcases/README.md)）：
 
 | 发布日期 | 视频企划 | 特效导览与脚本目录 | 收录模块 |
 | :---: | :--- | :--- | :--- |
@@ -68,9 +94,22 @@ uv sync --python 3.12
 
 ## Authors / Co-Created By
 
-- **鲁智深倒拔二叉树**（星雲小工坊 / `@latentvector-719`）
+- **鲁智深倒拔二叉树**（星云小工坊 / `@latentvector-719`）
 - **Antigravity**（AI Co-Author）
 
 ## License
 
 MIT License
+
+---
+
+<div align="center">
+
+*“梦想是不会发光的，发光的是，追梦的你！”*  
+<sub>—— 黄霄雲</sub>
+
+<br/>
+
+<sub>Made with ❤️ by <b>星云小工坊</b></sub>
+
+</div>
