@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 48" width="880" height="48" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 32" width="780" height="30" fill="none">
   <defs>
-    <!-- Flowing Rose Nebula shimmer gradient -->
     <linearGradient id="roseShimmer" x1="-100%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#C084FC"/>
       <stop offset="22%" stop-color="#EC4899"/>
@@ -13,9 +12,8 @@
       <animate attributeName="x2" from="100%" to="300%" dur="5.5s" repeatCount="indefinite"/>
     </linearGradient>
 
-    <!-- Soft ambient glow filter -->
     <filter id="softGlow" x="-10%" y="-40%" width="120%" height="180%">
-      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -24,28 +22,28 @@
   </defs>
 
   <!-- Left twinkling 4-point star -->
-  <path d="M52 15 L53.8 22.2 L61 24 L53.8 25.8 L52 33 L50.2 25.8 L43 24 L50.2 22.2 Z" fill="#FDE68A">
+  <path d="M46 7 L47.8 14.2 L55 16 L47.8 17.8 L46 25 L44.2 17.8 L37 16 L44.2 14.2 Z" fill="#FDE68A">
     <animate attributeName="opacity" values="0.35;1;0.35" dur="3.2s" repeatCount="indefinite"/>
   </path>
-  <circle cx="72" cy="24" r="1.8" fill="#F472B6">
+  <circle cx="66" cy="16" r="1.8" fill="#F472B6">
     <animate attributeName="opacity" values="0.9;0.25;0.9" dur="2.6s" repeatCount="indefinite"/>
   </circle>
 
   <!-- Single-line full slogan with flowing rose-nebula shimmer -->
-  <text x="440" y="31"
+  <text x="430" y="23"
         text-anchor="middle"
         font-family="'LXGW WenKai', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif"
         font-size="20"
         font-weight="600"
-        letter-spacing="1.6"
+        letter-spacing="1.5"
         fill="url(#roseShimmer)"
         filter="url(#softGlow)">飞黄如星，潇洒凌雲 · 星辰大海，为雲而来 · 玫瑰星云，永不凋零</text>
 
   <!-- Right twinkling 4-point star -->
-  <circle cx="808" cy="24" r="1.8" fill="#F472B6">
+  <circle cx="794" cy="16" r="1.8" fill="#F472B6">
     <animate attributeName="opacity" values="0.25;0.9;0.25" dur="2.6s" repeatCount="indefinite"/>
   </circle>
-  <path d="M828 15 L829.8 22.2 L837 24 L829.8 25.8 L828 33 L826.2 25.8 L819 24 L826.2 22.2 Z" fill="#FDE68A">
+  <path d="M814 7 L815.8 14.2 L823 16 L815.8 17.8 L814 25 L812.2 17.8 L805 16 L812.2 14.2 Z" fill="#FDE68A">
     <animate attributeName="opacity" values="1;0.35;1" dur="3.2s" repeatCount="indefinite"/>
   </path>
 </svg>

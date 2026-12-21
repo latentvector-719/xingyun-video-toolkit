@@ -7,17 +7,17 @@
 
   <h1>xingyun-video-toolkit</h1>
 
-  <p><b>星云小工坊 · Video-as-Code 视频渲染工具库</b></p>
-
   <p>
-    <img src="assets/slogan.svg" alt="飞黄如星，潇洒凌雲 · 星辰大海，为雲而来 · 玫瑰星云，永不凋零" width="100%">
+    <b>星云小工坊 · Video-as-Code 视频渲染工具库</b><br/>
+    <img src="assets/slogan.svg" alt="飞黄如星，潇洒凌雲 · 星辰大海，为雲而来 · 玫瑰星云，永不凋零" width="780">
   </p>
 
   <p>
-    <sub>Python 3.12+ &nbsp;·&nbsp; OpenCV &nbsp;·&nbsp; FFmpeg &nbsp;·&nbsp; 4K 60fps &nbsp;·&nbsp; Multi-Core &nbsp;·&nbsp; MIT License</sub>
-  </p>
-
-  <p>
+    <img src="https://img.shields.io/badge/Python_3.12+-306998?style=flat&logo=python&logoColor=white" alt="Python 3.12+">&nbsp;
+    <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat&logo=opencv&logoColor=white" alt="OpenCV">&nbsp;
+    <img src="https://img.shields.io/badge/FFmpeg-007808?style=flat&logo=ffmpeg&logoColor=white" alt="FFmpeg">&nbsp;
+    <img src="https://img.shields.io/badge/4K_60fps_Multi--Core-A855F7?style=flat" alt="4K 60fps Multi-Core">&nbsp;
+    <img src="https://img.shields.io/badge/MIT_License-10B981?style=flat" alt="MIT License"><br/>
     <a href="https://space.bilibili.com/1603555706" target="_blank"><img src="https://img.shields.io/badge/Bilibili-FB7299?style=flat&logo=bilibili&logoColor=white" alt="Bilibili"></a>&nbsp;
     <a href="https://www.douyin.com/user/MS4wLjABAAAAJcEZAYp1I9ogft-Ti4qykwelTgMzmvbPS-6Sw6oyO_2ZnuBQAzRAXzrZqkdCXSOd" target="_blank"><img src="https://img.shields.io/badge/%E6%8A%96%E9%9F%B3-1F2937?style=flat&logo=tiktok&logoColor=white" alt="抖音"></a>&nbsp;
     <a href="https://weibo.com/u/8419112297" target="_blank"><img src="https://img.shields.io/badge/%E5%BE%AE%E5%8D%9A-E6162D?style=flat&logo=sinaweibo&logoColor=white" alt="微博"></a>&nbsp;
