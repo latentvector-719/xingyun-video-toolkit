@@ -10,24 +10,18 @@
   <p><b>星云小工坊 · Video-as-Code 视频渲染工具库</b></p>
 
   <p>
-    <a href="https://space.bilibili.com/1603555706">
-      <img src="https://readme-typing-svg.demolab.com?font=Noto+Sans+SC&weight=600&size=18&duration=3200&pause=1100&color=E85D9E&center=true&vCenter=true&width=620&height=36&lines=%E9%A3%9E%E9%BB%84%E5%A6%82%E6%98%9F%EF%BC%8C%E6%BD%87%E6%B4%92%E5%87%8C%E9%9B%B2;%E6%98%9F%E8%BE%B0%E5%A4%A7%E6%B5%B7%EF%BC%8C%E4%B8%BA%E9%9B%B2%E8%80%8C%E6%9D%A5;%E7%8E%AB%E7%91%B0%E6%98%9F%E4%BA%91%EF%BC%8C%E6%B0%B8%E4%B8%8D%E5%87%8B%E9%9B%B6;%E7%94%A8%E4%BB%A3%E7%A0%81%E5%86%99%E5%85%89%E5%BD%B1+%C2%B7+Video-as-Code" alt="飞黄如星，潇洒凌雲 · 星辰大海，为雲而来 · 玫瑰星云，永不凋零" />
-    </a>
+    <img src="assets/slogan.svg" alt="飞黄如星，潇洒凌雲 · 星辰大海，为雲而来 · 玫瑰星云，永不凋零" width="100%">
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+">
-    <img src="https://img.shields.io/badge/OpenCV-4.10+-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV">
-    <img src="https://img.shields.io/badge/FFmpeg-Built--in-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg">
-    <img src="https://img.shields.io/badge/Render-4K%2060fps%20%7C%20Multi--Core-EC4899?style=flat-square" alt="4K 60fps Multi-Core">
-    <img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square" alt="MIT License">
+    <sub>Python 3.12+ &nbsp;·&nbsp; OpenCV &nbsp;·&nbsp; FFmpeg &nbsp;·&nbsp; 4K 60fps &nbsp;·&nbsp; Multi-Core &nbsp;·&nbsp; MIT License</sub>
   </p>
 
   <p>
-    <a href="https://space.bilibili.com/1603555706" target="_blank"><img src="https://img.shields.io/badge/Bilibili-%E6%98%9F%E4%BA%91%E5%B0%8F%E5%B7%A5%E5%9D%8A-FB7299?style=for-the-badge&logo=bilibili&logoColor=white" alt="Bilibili 星云小工坊"></a>
-    <a href="https://www.douyin.com/user/MS4wLjABAAAAJcEZAYp1I9ogft-Ti4qykwelTgMzmvbPS-6Sw6oyO_2ZnuBQAzRAXzrZqkdCXSOd" target="_blank"><img src="https://img.shields.io/badge/%E6%8A%96%E9%9F%B3-%E6%98%9F%E4%BA%91%E5%B0%8F%E5%B7%A5%E5%9D%8A-111111?style=for-the-badge&logo=tiktok&logoColor=white" alt="抖音 星云小工坊"></a>
-    <a href="https://weibo.com/u/8419112297" target="_blank"><img src="https://img.shields.io/badge/%E5%BE%AE%E5%8D%9A-%E6%98%9F%E4%BA%91%E5%B0%8F%E5%B7%A5%E5%9D%8A-E6162D?style=for-the-badge&logo=sinaweibo&logoColor=white" alt="微博 星云小工坊"></a>
-    <a href="https://xhslink.com/o/1kxoj9VwRG8" target="_blank"><img src="https://img.shields.io/badge/%E5%B0%8F%E7%BA%A2%E4%B9%A6-%E6%98%9F%E4%BA%91%E5%B0%8F%E5%B7%A5%E5%9D%8A-FF2442?style=for-the-badge&logo=xiaohongshu&logoColor=white" alt="小红书 星云小工坊"></a>
+    <a href="https://space.bilibili.com/1603555706" target="_blank"><img src="https://img.shields.io/badge/Bilibili-FB7299?style=flat&logo=bilibili&logoColor=white" alt="Bilibili"></a>&nbsp;
+    <a href="https://www.douyin.com/user/MS4wLjABAAAAJcEZAYp1I9ogft-Ti4qykwelTgMzmvbPS-6Sw6oyO_2ZnuBQAzRAXzrZqkdCXSOd" target="_blank"><img src="https://img.shields.io/badge/%E6%8A%96%E9%9F%B3-1F2937?style=flat&logo=tiktok&logoColor=white" alt="抖音"></a>&nbsp;
+    <a href="https://weibo.com/u/8419112297" target="_blank"><img src="https://img.shields.io/badge/%E5%BE%AE%E5%8D%9A-E6162D?style=flat&logo=sinaweibo&logoColor=white" alt="微博"></a>&nbsp;
+    <a href="https://xhslink.com/o/1kxoj9VwRG8" target="_blank"><img src="https://img.shields.io/badge/%E5%B0%8F%E7%BA%A2%E4%B9%A6-FF2442?style=flat&logo=xiaohongshu&logoColor=white" alt="小红书"></a>
   </p>
 
   <img src="assets/divider.svg" alt="" width="100%">
