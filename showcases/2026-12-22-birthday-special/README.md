@@ -1,22 +1,35 @@
-# 2026 生日特别企划 — 视觉合成与转场模板索引
+# 2026 生日特别企划 — 视觉合成、转场与封面模板索引
 
-> **发布日期**：2026-12-22  
+> **涵盖视频**：共 3 支独立视频（`2026-12-19` 应援单曲先导预告片 · `2026-12-20` 全片先导预告片 · `2026-12-22` 生日特别企划正片）  
 > **出品**：星雲小工坊  
-> **说明**：本目录收录本期项目沉淀的 **7 套参数化合成、转场与封面排版脚本**（已脱敏）。全部脚本支持无外部素材直接跑通草稿、JSON 配置注入，视频类脚本统一接入分段哈希增量缓存及多核并行渲染。
+> **说明**：本目录收录本期企划 3 支视频沉淀的 **7 套参数化合成、转场与封面排版脚本**（已脱敏）。全部脚本支持无外部素材直接跑通草稿、JSON 配置注入，视频类脚本统一接入分段哈希增量缓存及多核并行渲染。
 
 ---
 
-## 模块总览
+## 按视频作品分组索引
 
-| # | 模块名称 | 状态 | 脚本路径 | 技术说明 |
-| :-: | :--- | :-: | :--- | :--- |
-| 1 | **五段式滚屏片尾与粒子汇聚** | 🟢 已上线 | [`end_credits_starlight.py`](end_credits_starlight.py) | 开场渐显 + 中心焦段高亮滚屏演职员表 + 粒子向心汇聚字效 + 落版 Logo 合成 |
-| 2 | **16mm/35mm 胶片过场与放映机闪回** | 🟢 已上线 | [`make_projector_flashback.py`](../../tools/make_projector_flashback.py) / [`make_film_reel_transition.py`](../../tools/make_film_reel_transition.py) | 胶片齿孔滚动、门框抖动、漏光闪烁（Light Leak）、加速闪回叠化与机械快门音效 |
-| 3 | **粒子消散与磨砂玻璃气泡过场** | 🟢 已上线 | [`candle_starlight_transition.py`](candle_starlight_transition.py) | 暖光粒子消散转场 + 半透明磨砂 UI 气泡（含动态频谱波形条）+ 向心缩放汇聚过渡 |
-| 4 | **2.39:1 宽银幕节拍硬切与三联屏模板** | 🟢 已上线 | [`cinematic_trailer_framework.py`](cinematic_trailer_framework.py) | 2.39:1 遮幅（Letterbox）+ 时变低通滤波开场 + 70 BPM 节拍硬切 + 三分屏（Triptych）+ 变形宽银幕水平眩光（Anamorphic Flare）+ 骤停定版字卡 |
-| 5 | **动态歌词字幕与竖排扫光合成** | 🟢 已上线 | [`cinematic_lyrics_subtitles.py`](cinematic_lyrics_subtitles.py) | 多配色预设 + 音频能量驱动辉光 + 线性扫光遮罩（Sweep Light）+ 横排 / 竖排双版式字幕 |
-| 6 | **16:9 全画幅单曲先导预告合成模板** | 🟢 已上线 | [`single_teaser_music_film.py`](single_teaser_music_film.py) | 超椭圆柔边暗角 + 细线星芒画框 + 光晕叠化（Light-Bloom Cross-Dissolve）+ 时变低通滤波入歌 + 卷积混响黑场留白（Blackout Pause） |
-| 7 | **16:9 预告片封面与海报排版合成工具** | 🟢 已上线 | [`poster_cover_composer.py`](poster_cover_composer.py) | 黑场 S 曲线校正 + 定向压暗遮罩（Readability Scrim）+ 竖排渐变书法标题 + 基线对齐排期 + 2×2 平台网格 + 径向暗底 Logo 叠加 |
+### 一、应援单曲先导预告片（2026-12-19）
+
+| # | 模块名称 | 脚本路径 | 技术说明 |
+| :-: | :--- | :--- | :--- |
+| 1 | **16:9 全画幅单曲先导预告合成模板** | [`single_teaser_music_film.py`](single_teaser_music_film.py) | 超椭圆柔边暗角 + 细线星芒画框 + 光晕叠化（Light-Bloom Cross-Dissolve）+ 时变低通滤波入歌 + 卷积混响黑场留白（Blackout Pause） |
+| 2 | **16:9 预告片封面与海报排版合成工具** | [`poster_cover_composer.py`](poster_cover_composer.py) | 黑场 S 曲线校正 + 定向压暗遮罩（Readability Scrim）+ 可选角落 Telea 修复 + 竖排渐变书法标题 + 基线对齐排期 + 2×2 平台网格 |
+
+### 二、全片先导预告片（2026-12-20）
+
+| # | 模块名称 | 脚本路径 | 技术说明 |
+| :-: | :--- | :--- | :--- |
+| 3 | **2.39:1 宽银幕节拍硬切与三联屏模板** | [`cinematic_trailer_framework.py`](cinematic_trailer_framework.py) | 2.39:1 遮幅（Letterbox）+ 时变低通滤波开场 + 70 BPM 节拍硬切 + 三分屏（Triptych）+ 变形宽银幕水平眩光（Anamorphic Flare）+ 骤停定版字卡 |
+| 4 | **16:9 预告片封面与海报排版合成工具** | [`poster_cover_composer.py`](poster_cover_composer.py) | 透明 Logo 径向暗底衬托（Radial Backing）与投影合成，适用于深色舞台/星空背景海报 |
+
+### 三、2026 生日特别企划正片（2026-12-22）
+
+| # | 模块名称 | 脚本路径 | 技术说明 |
+| :-: | :--- | :--- | :--- |
+| 5 | **五段式滚屏片尾与粒子汇聚** | [`end_credits_starlight.py`](end_credits_starlight.py) | 开场渐显 + 中心焦段高亮滚屏演职员表 + 粒子向心汇聚字效 + 落版 Logo 合成 |
+| 6 | **16mm/35mm 胶片过场与放映机闪回** | [`make_projector_flashback.py`](../../tools/make_projector_flashback.py) / [`make_film_reel_transition.py`](../../tools/make_film_reel_transition.py) | 胶片齿孔滚动、门框抖动、漏光闪烁（Light Leak）、加速闪回叠化与机械快门音效 |
+| 7 | **粒子消散与磨砂玻璃气泡过场** | [`candle_starlight_transition.py`](candle_starlight_transition.py) | 暖光粒子消散转场 + 半透明磨砂 UI 气泡（含动态频谱波形条）+ 向心缩放汇聚过渡 |
+| 8 | **动态歌词字幕与竖排扫光合成** | [`cinematic_lyrics_subtitles.py`](cinematic_lyrics_subtitles.py) | 多配色预设 + 音频能量驱动辉光 + 线性扫光遮罩（Sweep Light）+ 横排 / 竖排双版式字幕 |
 
 ---
 

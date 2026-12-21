@@ -12,6 +12,9 @@
   - 新增 `poster_cover_composer.py`：16:9 预告片封面与海报排版合成工具，涵盖黑场重置与 S 曲线对比度校正、定向高斯压暗遮罩（Readability Scrim）、可选角落中值差分 Telea 修复、竖排纵向渐变主标题、像素级基线对齐排期、2×2 对齐平台网格及径向暗底透明 Logo 叠加，附预览图 `previews/poster_cover_composer.jpg`。
 - **2.39:1 宽银幕预告片框架增强（`cinematic_trailer_framework.py`）**：
   - 接入 `lib.audio_dsp` 实现开场时变低通滤波渐开、上扫渐强音（Riser Sweep）与 Drop 低频下潜脉冲，统一文档表述为标准影视与技术术语。
+- **按单支视频拆分索引与长期文档/预览规范沉淀**：
+  - 在 `README.md`、`showcases/README.md` 与 `showcases/2026-12-22-birthday-special/README.md` 中将本期企划拆分为 3 支独立视频条目（`2026-12-19` 应援单曲先导预告片、`2026-12-20` 全片先导预告片、`2026-12-22` 生日特别企划正片）；
+  - 在 `AGENTS.md` 新增第 6 条长期规范，明确公开沉淀必须同步文档、配齐 `.gif`/`.jpg` 预览并使用克制的影视与技术术语。
 
 ## [v1.4.0] - 2026-12-20
 
