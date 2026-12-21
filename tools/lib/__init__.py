@@ -10,6 +10,13 @@ def project_path(*parts: str) -> str:
     return os.path.join(PROJECT_ROOT, *parts)
 
 
+from .audio_dsp import (
+    convolve_hall_reverb,
+    normalize_peak,
+    synth_riser,
+    synth_sub_pulse,
+    time_varying_lowpass,
+)
 from .compositing import (
     Sprite,
     add_glow_points,
@@ -128,6 +135,12 @@ __all__ = [
     "shear_rgba_italic",
     "render_text_image",
     "render_gradient_text",
+    # audio_dsp
+    "time_varying_lowpass",
+    "convolve_hall_reverb",
+    "synth_sub_pulse",
+    "synth_riser",
+    "normalize_peak",
     # compositing
     "Sprite",
     "smoothstep",

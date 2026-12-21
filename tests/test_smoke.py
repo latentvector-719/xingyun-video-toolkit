@@ -27,11 +27,16 @@ from lib import (
     SegmentProgress,
     SegmentSpec,
     close_video_writer,
+    convolve_hall_reverb,
     get_ffmpeg,
     make_vignette,
+    normalize_peak,
     open_video_writer,
     probe_video,
     render_gradient_text,
+    synth_riser,
+    synth_sub_pulse,
+    time_varying_lowpass,
 )
 
 
@@ -56,9 +61,15 @@ def run_smoke_tests() -> None:
     img = render_gradient_text("测试星海", FONT_FLOW, 48, (255, 255, 255), (255, 200, 120))
     assert img.width > 50 and img.height > 20, "Gradient text render failed"
 
-    # 2. Vignette helper
+    # 2. Vignette & audio DSP helpers
     vig = make_vignette(128, 72)
     assert vig.shape == (72, 128, 1) and float(vig.max()) <= 1.001
+    pulse = synth_sub_pulse(sr=8000, duration=0.25)
+    riser = synth_riser(sr=8000, duration=0.25)
+    filtered = time_varying_lowpass(pulse + riser, np.linspace(300.0, 3200.0, len(pulse)), sr=8000)
+    reverb = convolve_hall_reverb(filtered[:400], sr=8000, ir_duration=0.3)
+    normed = normalize_peak(reverb * 5.0, target_peak=0.95)
+    assert filtered.shape == pulse.shape and float(np.abs(normed).max()) <= 0.951
 
     # 3. 2-core IncrementalRenderer + probe_video + inspect_video contact sheet
     with tempfile.TemporaryDirectory(prefix="xingyun_smoke_") as d:

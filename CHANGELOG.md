@@ -2,6 +2,17 @@
 
 本项目采用语义化版本（Semantic Versioning），随星雲小工坊的视频项目实战持续沉淀与发布通用渲染工具。
 
+## [v1.5.0] - 2026-12-21
+
+### Added & Improved
+- **通用音频 DSP 与预告片音效合成库（`tools/lib/audio_dsp.py`）**：
+  - 沉淀自单曲先导预告与全片预告片的音频管线，新增纯 NumPy 实现的二阶串联时变低通滤波器（`time_varying_lowpass`，支持频谱扫频过渡）、FFT 脉冲响应卷积混响尾音（`convolve_hall_reverb`）、低频音高下潜脉冲（`synth_sub_pulse`）、连续上扫渐强音（`synth_riser`）与立体声峰值归一化限幅（`normalize_peak`），并纳入 `tests/test_smoke.py` 自动化校验。
+- **新增 2 套预告片与封面排版模板（[`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md)）**：
+  - 新增 `single_teaser_music_film.py`：16:9 全画幅单曲先导预告合成模板，涵盖超椭圆柔边暗角、细线星芒画框、漂浮散景光斑、光晕叠化（Light-Bloom Cross-Dissolve）、下三分之一安全区歌词擦除扫光、时变低通滤波入歌与卷积混响黑场留白（Blackout Pause），附循环预览动图 `previews/single_teaser_music_film.gif`；
+  - 新增 `poster_cover_composer.py`：16:9 预告片封面与海报排版合成工具，涵盖黑场重置与 S 曲线对比度校正、定向高斯压暗遮罩（Readability Scrim）、可选角落中值差分 Telea 修复、竖排纵向渐变主标题、像素级基线对齐排期、2×2 对齐平台网格及径向暗底透明 Logo 叠加，附预览图 `previews/poster_cover_composer.jpg`。
+- **2.39:1 宽银幕预告片框架增强（`cinematic_trailer_framework.py`）**：
+  - 接入 `lib.audio_dsp` 实现开场时变低通滤波渐开、上扫渐强音（Riser Sweep）与 Drop 低频下潜脉冲，统一文档表述为标准影视与技术术语。
+
 ## [v1.4.0] - 2026-12-20
 
 ### Added & Improved

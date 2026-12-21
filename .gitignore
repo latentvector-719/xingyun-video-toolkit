@@ -49,6 +49,7 @@ Thumbs.db
 *.webp
 *.gif
 !showcases/**/previews/*.gif
+!showcases/**/previews/*.jpg
 *.docx
 *.pptx
 *.xlsx

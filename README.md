@@ -43,7 +43,7 @@
 
 | 发布日期 | 视频企划 | 特效导览与脚本目录 | 收录模块 |
 | :---: | :--- | :--- | :--- |
-| **2026-12-22** | **2026 生日特别企划** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md) | 滚屏片尾与粒子汇聚、16mm/35mm 胶片过场、粒子消散与磨砂气泡过场、2.39:1 节拍硬切与三联屏模板、动态歌词字幕与竖排扫光合成 |
+| **2026-12-22** | **2026 生日特别企划** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md) | 滚屏片尾与粒子汇聚、16mm/35mm 胶片过场、粒子消散与磨砂气泡过场、2.39:1 宽银幕节拍硬切与三联屏、16:9 单曲先导预告、16:9 预告片封面排版、动态歌词字幕与竖排扫光 |
 
 ### 效果预览与脚本索引
 
@@ -52,7 +52,9 @@
 | ![五段式滚屏片尾与粒子汇聚](showcases/2026-12-22-birthday-special/previews/end_credits_starlight.gif) | **[五段式滚屏片尾与粒子汇聚](showcases/2026-12-22-birthday-special/end_credits_starlight.py)**<br>开场渐显 + 中心焦段高亮滚屏演职员表 + 粒子向心汇聚字效 + 落版 Logo 合成（支持封面墙背景与 BGM 自动淡入淡出） |
 | ![16mm/35mm 胶片过场与放映机闪回](showcases/2026-12-22-birthday-special/previews/film_projector_transition.gif) | **[16mm/35mm 胶片过场与放映机闪回](tools/make_projector_flashback.py)**<br>胶片齿孔滚动、门框抖动、漏光闪烁（Light Leak）与逐帧加速闪回叠化，内置机械快门音效合成 |
 | ![粒子消散与磨砂玻璃气泡过场](showcases/2026-12-22-birthday-special/previews/candle_starlight_transition.gif) | **[粒子消散与磨砂玻璃气泡过场](showcases/2026-12-22-birthday-special/candle_starlight_transition.py)**<br>暖光粒子消散转场 + 半透明磨砂 UI 气泡（含动态频谱波形条）+ 向心缩放汇聚过渡 |
-| ![2.39:1 宽银幕节拍硬切与三联屏模板](showcases/2026-12-22-birthday-special/previews/cinematic_trailer_framework.gif) | **[2.39:1 宽银幕节拍硬切与三联屏模板](showcases/2026-12-22-birthday-special/cinematic_trailer_framework.py)**<br>2.39:1 遮幅（Letterbox）+ 70 BPM 节拍对齐硬切 + 三分屏（Triptych）+ 变形宽银幕水平眩光（Anamorphic Lens Flare）+ 节拍骤停定版字卡 |
+| ![2.39:1 宽银幕节拍硬切与三联屏模板](showcases/2026-12-22-birthday-special/previews/cinematic_trailer_framework.gif) | **[2.39:1 宽银幕节拍硬切与三联屏模板](showcases/2026-12-22-birthday-special/cinematic_trailer_framework.py)**<br>2.39:1 遮幅（Letterbox）+ 时变低通滤波开场 + 70 BPM 节拍对齐硬切 + 三分屏（Triptych）+ 变形宽银幕水平眩光（Anamorphic Lens Flare）+ 节拍骤停定版字卡 |
+| ![16:9 全画幅单曲先导预告合成模板](showcases/2026-12-22-birthday-special/previews/single_teaser_music_film.gif) | **[16:9 全画幅单曲先导预告合成模板](showcases/2026-12-22-birthday-special/single_teaser_music_film.py)**<br>16:9 超椭圆柔边暗角 + 细线星芒画框 + 光晕叠化（Light-Bloom Cross-Dissolve）+ 时变低通滤波扫频入歌 + 下三分之一书法歌词擦除 + 卷积混响黑场留白（Blackout Pause） |
+| ![16:9 预告片封面与海报排版合成工具](showcases/2026-12-22-birthday-special/previews/poster_cover_composer.jpg) | **[16:9 预告片封面与海报排版合成工具](showcases/2026-12-22-birthday-special/poster_cover_composer.py)**<br>黑场重置与 S 曲线对比度校正 + 定向高斯压暗遮罩（Readability Scrim）+ 可选角落 Telea 修复 + 竖排纵向渐变主标题 + 基线对齐排期与 2×2 平台网格 + 径向暗底 Logo 叠加 |
 | ![动态歌词字幕与竖排扫光合成](showcases/2026-12-22-birthday-special/previews/cinematic_lyrics_subtitles.gif) | **[动态歌词字幕与竖排扫光合成](showcases/2026-12-22-birthday-special/cinematic_lyrics_subtitles.py)**<br>多配色预设 + 音频能量驱动辉光 + 线性扫光遮罩（Sweep Light）+ 横排 / 竖排双版式字幕渲染 |
 
 ## 核心能力
@@ -65,7 +67,8 @@
   - `ffmpeg_utils.py`：内置 FFmpeg（无需全局安装）、Intel QSV 硬件加速探测与 `libx264`/`libx265` 自动回退、rawvideo 管道与混音；
   - `media.py`：零 `ffprobe` 视频元数据探测、FFmpeg 快寻抽帧、立体声读写、径向暗角遮罩；
   - `fonts.py`：跨平台字体目录探测（Windows / WSL / Linux + `tools/fonts/`）、逐字缺字防豆腐块回退、纵向渐变艺术字渲染；
-  - `compositing.py` & `cover_wall.py`：常用缓动曲线、外发光 Sprite 合成、透明 Logo 紧致裁切、星尘发光粒子与专辑封面墙动态背景。
+  - `compositing.py` & `cover_wall.py`：常用缓动曲线、外发光 Sprite 合成、透明 Logo 紧致裁切、星尘发光粒子与专辑封面墙动态背景；
+  - `audio_dsp.py`：二阶串联时变低通滤波扫频（Filter Sweep）、FFT 脉冲响应卷积混响尾音、低频音高下潜脉冲、上扫渐强音与峰值归一化限幅。
 - **按期收录的作品特效目录（`showcases/`）**
   - 按视频发布日期与期数组织（如 `showcases/2026-12-22-birthday-special/`），每期附带导览 `README.md` 与该期独有的脱敏参数化脚本，方便观众直达同款效果。
 - **开箱即用的通用 CLI 工具（`tools/`）**

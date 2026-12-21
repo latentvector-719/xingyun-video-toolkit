@@ -20,6 +20,7 @@
 | `lib/media.py` | `VideoInfo`, `probe_video`, `probe_duration`, `extract_frames`, `load_audio_stereo`, `write_wav_stereo`, `make_vignette` | 媒体元信息探测、FFmpeg 快速抽帧、立体声读写、径向暗角遮罩 |
 | `lib/fonts.py` | `FONT_REG/BOLD/THIN/FLOW/KAI/BRUSH/WENKAI/YOZAI/SERIF_LIGHT/SYM`, `BUNDLED_BRUSH_FALLBACKS`, `pick_font`, `pick_system_font`, `get_font`, `has_glyph`, `font_for_char`, `shear_rgba_italic`, `render_text_image`, `render_gradient_text` | 跨平台字体探测、仓库内置零缺字回退链、无痕预乘 Alpha 斜切（`italic_deg`）与渐变艺术字渲染 |
 | `lib/compositing.py` | `Sprite`, `smoothstep`, `ease_out`, `ease_in_out`, `seg_progress`, `to_sprite`, `glow_sprite`, `scale_sprite`, `blit_sprite`, `tight_crop_rgba`, `load_logo_sprite`, `add_glow_points` | 缓动曲线、外发光与可调柔和暗底投影（`shadow_radius`/`shadow_strength`）Sprite 合成、透明 Logo 裁切、星尘发光粒子 |
+| `lib/audio_dsp.py` | `time_varying_lowpass`, `convolve_hall_reverb`, `synth_sub_pulse`, `synth_riser`, `normalize_peak` | 二阶串联时变低通滤波扫频、脉冲响应卷积混响尾音、低频下潜脉冲、上扫渐强音与峰值归一化限幅 |
 | `lib/cover_wall.py` | `CoverWallBackground`, `list_cover_images`, `covers_dir_fingerprint` | 专辑封面墙动态背景渲染 |
 
 ## 3. 全局通用 CLI 工具（`tools/`）

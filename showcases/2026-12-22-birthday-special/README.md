@@ -2,7 +2,7 @@
 
 > **发布日期**：2026-12-22  
 > **出品**：星雲小工坊  
-> **说明**：本目录收录本期项目沉淀的 **5 套参数化合成与转场脚本**（已脱敏）。全部脚本支持无外部素材直接跑通草稿、JSON 配置注入、分段哈希增量缓存及多核并行渲染。
+> **说明**：本目录收录本期项目沉淀的 **7 套参数化合成、转场与封面排版脚本**（已脱敏）。全部脚本支持无外部素材直接跑通草稿、JSON 配置注入，视频类脚本统一接入分段哈希增量缓存及多核并行渲染。
 
 ---
 
@@ -13,8 +13,10 @@
 | 1 | **五段式滚屏片尾与粒子汇聚** | 🟢 已上线 | [`end_credits_starlight.py`](end_credits_starlight.py) | 开场渐显 + 中心焦段高亮滚屏演职员表 + 粒子向心汇聚字效 + 落版 Logo 合成 |
 | 2 | **16mm/35mm 胶片过场与放映机闪回** | 🟢 已上线 | [`make_projector_flashback.py`](../../tools/make_projector_flashback.py) / [`make_film_reel_transition.py`](../../tools/make_film_reel_transition.py) | 胶片齿孔滚动、门框抖动、漏光闪烁（Light Leak）、加速闪回叠化与机械快门音效 |
 | 3 | **粒子消散与磨砂玻璃气泡过场** | 🟢 已上线 | [`candle_starlight_transition.py`](candle_starlight_transition.py) | 暖光粒子消散转场 + 半透明磨砂 UI 气泡（含动态频谱波形条）+ 向心缩放汇聚过渡 |
-| 4 | **2.39:1 宽银幕节拍硬切与三联屏模板** | 🟢 已上线 | [`cinematic_trailer_framework.py`](cinematic_trailer_framework.py) | 2.39:1 遮幅（Letterbox）+ 70 BPM 节拍硬切 + 三分屏（Triptych）+ 变形宽银幕水平眩光（Anamorphic Flare）+ 骤停定版字卡 |
+| 4 | **2.39:1 宽银幕节拍硬切与三联屏模板** | 🟢 已上线 | [`cinematic_trailer_framework.py`](cinematic_trailer_framework.py) | 2.39:1 遮幅（Letterbox）+ 时变低通滤波开场 + 70 BPM 节拍硬切 + 三分屏（Triptych）+ 变形宽银幕水平眩光（Anamorphic Flare）+ 骤停定版字卡 |
 | 5 | **动态歌词字幕与竖排扫光合成** | 🟢 已上线 | [`cinematic_lyrics_subtitles.py`](cinematic_lyrics_subtitles.py) | 多配色预设 + 音频能量驱动辉光 + 线性扫光遮罩（Sweep Light）+ 横排 / 竖排双版式字幕 |
+| 6 | **16:9 全画幅单曲先导预告合成模板** | 🟢 已上线 | [`single_teaser_music_film.py`](single_teaser_music_film.py) | 超椭圆柔边暗角 + 细线星芒画框 + 光晕叠化（Light-Bloom Cross-Dissolve）+ 时变低通滤波入歌 + 卷积混响黑场留白（Blackout Pause） |
+| 7 | **16:9 预告片封面与海报排版合成工具** | 🟢 已上线 | [`poster_cover_composer.py`](poster_cover_composer.py) | 黑场 S 曲线校正 + 定向压暗遮罩（Readability Scrim）+ 竖排渐变书法标题 + 基线对齐排期 + 2×2 平台网格 + 径向暗底 Logo 叠加 |
 
 ---
 
@@ -85,4 +87,32 @@
 # 导出 JSON 自定义字幕时间轴、配色预设与横/竖排模式
 .venv/bin/python showcases/2026-12-22-birthday-special/cinematic_lyrics_subtitles.py --init-config my_lyrics.json
 .venv/bin/python showcases/2026-12-22-birthday-special/cinematic_lyrics_subtitles.py --config my_lyrics.json -o my_lyrics.mp4
+```
+
+---
+
+### 6. 16:9 全画幅单曲先导预告合成模板（`single_teaser_music_film.py`）
+![16:9 全画幅单曲先导预告合成模板](previews/single_teaser_music_film.gif)
+
+```bash
+# 无外部素材试跑草稿（程序化暖调底图 + 时变低通滤波扫频与卷积混响合成音轨）
+.venv/bin/python showcases/2026-12-22-birthday-special/single_teaser_music_film.py --draft --workers 3 -o /tmp/single_teaser_demo.mp4
+
+# 导出 JSON 自定义曲名、下三分之一歌词、上线时间与分发平台
+.venv/bin/python showcases/2026-12-22-birthday-special/single_teaser_music_film.py --init-config my_single_teaser.json
+.venv/bin/python showcases/2026-12-22-birthday-special/single_teaser_music_film.py --config my_single_teaser.json --audio master.wav -o my_single_teaser.mp4
+```
+
+---
+
+### 7. 16:9 预告片封面与海报排版合成工具（`poster_cover_composer.py`）
+![16:9 预告片封面与海报排版合成工具](previews/poster_cover_composer.jpg)
+
+```bash
+# 无外部底图直接生成程序化舞台光效封面示例（支持 starlight_blue / rose_warm 主题）
+.venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --theme starlight_blue --logo assets/logo-dark.png -o /tmp/cover_demo.png
+
+# 导出 JSON 自定义标题、排期与 2x2 平台网格，并支持真实底图与角落水印修复（--clean-corner-wm）
+.venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --init-config my_cover.json
+.venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --config my_cover.json --bg-image stage.jpg --logo logo.png -o cover.png --out-jpg cover.jpg
 ```

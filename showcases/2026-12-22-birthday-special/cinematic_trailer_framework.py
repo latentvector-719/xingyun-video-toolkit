@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""30s 影院级悬念预告片通用框架（节拍网格硬切 + 三联屏 + 2.39:1 变宽炫光 + 章节大卡）。
+"""2.39:1 宽银幕节拍硬切与三联屏预告片框架（时变低通滤波开场 + 70 BPM 节拍网格 + 三分屏 + 变形宽银幕水平眩光）。
 
-视觉结构（示例 12s 浓缩版，支持通过 JSON 自定义章节与时长）：
-  - seg1 (0.0–3.5s)：2.39:1 电影遮幅 + 蓝紫变形宽银幕炫光 + 「PART 01」悬念闪切
-  - seg2 (3.5–7.5s)：70 BPM 节拍加速硬切 + 三联屏同步推进（Triptych）+ 「PART 02」
-  - seg3 (7.5–12.0s)：骤停蓄力 → Drop 光环爆发 + 压轴片名大卡与定档日期
+视觉与音频结构（12s 浓缩示范版，支持通过 JSON 自定义章节与落版文案）：
+  - seg1 (0.0–3.5s)：2.39:1 遮幅（Letterbox）+ 时变低通滤波闷音铺底 + 变形宽银幕水平眩光（Anamorphic Flare）+ 节拍硬切
+  - seg2 (3.5–7.5s)：70 BPM 节拍加速硬切 + 三分屏（Triptych）同步推进 + 上扫渐强音（Riser Sweep）
+  - seg3 (7.5–12.0s)：黑场骤停蓄力 → Drop 低频下潜脉冲 + 压轴主标题与定档字卡
 
 用法：
-  # 1. 零外部素材直接试跑（内置电影感舞台光效程序化场景 + 合成节拍音效）
+  # 1. 无外部素材直接试跑（内置程序化舞台光效 + 70 BPM 合成节拍与滤波扫频音效）
   .venv/bin/python showcases/2026-12-22-birthday-special/cinematic_trailer_framework.py --draft --workers 3 -o /tmp/trailer_demo.mp4
 
   # 2. 导出配置自定义片名、章节标题与定档文案
@@ -45,6 +45,7 @@ from lib import (
     close_video_writer,
     ease_out,
     glow_sprite,
+    normalize_peak,
     open_video_writer,
     parse_segments_arg,
     render_gradient_text,
@@ -52,6 +53,9 @@ from lib import (
     scale_sprite,
     seg_progress,
     smoothstep,
+    synth_riser,
+    synth_sub_pulse,
+    time_varying_lowpass,
     write_wav_stereo,
 )
 
@@ -110,22 +114,42 @@ def _anamorphic_flare(frame: np.ndarray, cy_v: float, strength: float, color, sc
 def _synth_trailer_wav(out_wav: str, dur: float = 12.0, sr: int = 48000) -> str:
     n = int(round(dur * sr))
     t = np.linspace(0.0, dur, n, endpoint=False, dtype=np.float32)
-    # Deep cinematic sub drone + 70 BPM pulses + dramatic drop at 8.2s
-    sig = 0.16 * np.sin(2.0 * np.pi * 55.0 * t) * (0.6 + 0.4 * np.clip(t / 7.5, 0.0, 1.0))
+    # 低频铺底 + 70 BPM 节拍脉冲 + 开场低通滤波渐开 + 8.2s Drop 下潜重音
+    sig = 0.14 * np.sin(2.0 * np.pi * 55.0 * t) * (0.6 + 0.4 * np.clip(t / 7.5, 0.0, 1.0))
+    sig += 0.06 * np.sin(2.0 * np.pi * 165.0 * t) * np.clip(t / 3.5, 0.0, 1.0)
     beat = 60.0 / 70.0
     for k in range(1, 9):
         bt = k * beat
         if bt < 7.4:
             dt = t - bt
             m = (dt >= 0.0) & (dt < 0.35)
-            sig[m] += 0.25 * np.exp(-dt[m] * 14.0) * np.sin(2.0 * np.pi * (95.0 - 45.0 * dt[m]) * dt[m])
-    # Drop boom at 8.2s
+            sig[m] += 0.24 * np.exp(-dt[m] * 14.0) * np.sin(2.0 * np.pi * (95.0 - 45.0 * dt[m]) * dt[m])
+
+    mix = np.stack([sig, sig], axis=1).astype(np.float32)
+    # 前 3.5s 施加 260Hz -> 14kHz 时变低通滤波（开场闷音渐开）
+    intro_n = min(n, int(round(3.5 * sr)))
+    u_in = np.linspace(0.0, 1.0, intro_n, dtype=np.float32)
+    mix[:intro_n] = time_varying_lowpass(mix[:intro_n], 260.0 * ((14000.0 / 260.0) ** (u_in ** 1.8)), sr=sr)
+
+    # 6.0s..8.1s 频谱上扫渐强音（Riser Sweep）
+    riser = synth_riser(sr=sr, duration=2.1, f_start=95.0, f_end=480.0, gain=0.14)
+    r0 = int(round(6.0 * sr))
+    r1 = min(n, r0 + len(riser))
+    mix[r0:r1] += riser[: r1 - r0]
+
+    # 8.2s Drop 低频下潜脉冲 + 泛音和弦
+    boom = synth_sub_pulse(sr=sr, duration=2.4, f_start=72.0, f_end=28.0, gain=0.38)
+    b0 = int(round(8.2 * sr))
+    b1 = min(n, b0 + len(boom))
+    mix[b0:b1] += boom[: b1 - b0]
     dt_d = t - 8.2
     md = (dt_d >= 0.0) & (dt_d < 3.0)
-    sig[md] += 0.38 * np.exp(-dt_d[md] * 1.6) * np.sin(2.0 * np.pi * 65.0 * dt_d[md])
-    sig[md] += 0.14 * np.exp(-dt_d[md] * 1.2) * np.sin(2.0 * np.pi * 329.63 * dt_d[md])
-    sig *= np.clip(t / 0.4, 0.0, 1.0) * np.clip((dur - t) / 0.7, 0.0, 1.0)
-    write_wav_stereo(out_wav, np.stack([sig, sig], axis=1), sr=sr)
+    chord = 0.13 * np.exp(-dt_d[md] * 1.2) * np.sin(2.0 * np.pi * 329.63 * dt_d[md])
+    mix[md, 0] += chord
+    mix[md, 1] += chord
+
+    env = (np.clip(t / 0.4, 0.0, 1.0) * np.clip((dur - t) / 0.7, 0.0, 1.0))[:, None]
+    write_wav_stereo(out_wav, normalize_peak(mix * env, 0.94), sr=sr)
     return out_wav
 
 
@@ -220,7 +244,7 @@ def _worker_seg3(out_path: str, t0: float, t1: float, prof, cfg: dict) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="30s 影院级悬念预告片通用框架（脱敏示范模板）")
+    ap = argparse.ArgumentParser(description="2.39:1 宽银幕节拍硬切与三联屏预告片框架（脱敏示范模板）")
     ap.add_argument("--init-config", default="", help="导出默认 JSON 配置模板并退出")
     ap.add_argument("--config", default="", help="自定义 JSON 配置文件路径")
     ap.add_argument("--audio", default="", help="可选外部 BGM 音频（不传则自动合成悬念节拍音效）")
