@@ -2,6 +2,15 @@
 
 本项目采用语义化版本（Semantic Versioning），随星雲小工坊的视频项目实战持续沉淀与发布通用渲染工具。
 
+## [v1.8.0] - 2026-12-25
+
+### Added & Improved
+- **多层拉普拉斯金字塔无痕融合（`tools/lib/compositing.py`）**：
+  - 沉淀自 4K 跨平台正片封面画幅延展管线，新增 `laplacian_pyramid_blend(bg, fg, mask, levels=6)`（Burt-Adelson 多频段融合：低频光影与色温宽域平滑过渡消除硬拼缝，高频纹理保持锐利无重影），并纳入 `tests/test_smoke.py` 自动化校验。
+- **跨平台多画幅封面与分集系列海报升级（`showcases/2026-12-22-birthday-special/poster_cover_composer.py`）**：
+  - 在原有 `16:9`（`1920×1080`）基础上新增原生 `4:3`（`2880×2160`，兼容 B站 `16:10` 裁切安全带并避让右下时长角标）与 `3:4`（`2160×2880`，避让抖音左上置顶/左下播放量与小红书右上角标）两套 4K 布局；
+  - 新增 `--chapter-num` / `--chapter-title` 移动端缩略图高可读分集系列模式（`01 | 章节标题` 鎏金编号 + 斜杠分隔 + 深色描边防缩略发糊），接入 `laplacian_pyramid_blend` 实现斜射追光与体积云层底图无痕融合，并更新双画幅拼图预览 `previews/poster_cover_composer.jpg`。
+
 ## [v1.7.1] - 2026-12-21
 
 ### Improved

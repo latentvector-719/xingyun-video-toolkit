@@ -44,6 +44,7 @@ from lib import (
     draw_touch_ripple_roi,
     get_ffmpeg,
     inpaint_bright_strokes,
+    laplacian_pyramid_blend,
     make_vignette,
     normalize_peak,
     open_video_writer,
@@ -93,6 +94,9 @@ def run_smoke_tests() -> None:
     sh = camera_shake(ca, 1.5, -1.0)
     cleaned = inpaint_bright_strokes(sh, (0, 36, 64, 128), diff_thresh=4.0)
     assert cleaned.shape == canvas_u8.shape
+    pyr_mask = np.linspace(0.0, 1.0, 128, dtype=np.float32)[None, :].repeat(72, axis=0)
+    pyr_out = laplacian_pyramid_blend(canvas_u8, np.full_like(canvas_u8, 180), pyr_mask, levels=4)
+    assert pyr_out.shape == canvas_u8.shape and 80.0 < float(pyr_out.mean()) < 130.0
     pulse = synth_sub_pulse(sr=8000, duration=0.25)
     riser = synth_riser(sr=8000, duration=0.25)
     filtered = time_varying_lowpass(pulse + riser, np.linspace(300.0, 3200.0, len(pulse)), sr=8000)

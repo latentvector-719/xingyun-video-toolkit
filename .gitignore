@@ -61,3 +61,6 @@ tools/fonts/*.ttf
 tools/fonts/*.otf
 tools/fonts/*.ttc
 tools/fonts/*.woff*
+
+# Codex
+.codex/

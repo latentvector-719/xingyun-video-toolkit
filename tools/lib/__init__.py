@@ -37,6 +37,7 @@ from .compositing import (
     ease_in_out,
     ease_out,
     glow_sprite,
+    laplacian_pyramid_blend,
     load_logo_sprite,
     rotate_sprite_rgba,
     scale_sprite,
@@ -197,6 +198,7 @@ __all__ = [
     "warp_sprite_3d_y",
     "rotate_sprite_rgba",
     "apply_diagonal_sheen_roi",
+    "laplacian_pyramid_blend",
     # spline_rig
     "SplineKeyframe",
     "HoverOscillation",

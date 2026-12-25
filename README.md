@@ -43,7 +43,7 @@
 
 | 发布日期 | 视频作品 | 特效导览与脚本入口 | 收录模块 |
 | :---: | :--- | :--- | :--- |
-| **2026-12-22** | **2026 生日特别企划 · 正片** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md#三2026-生日特别企划正片2026-12-22) | 滚屏片尾与粒子汇聚、16mm/35mm 胶片过场与放映机闪回、粒子消散与磨砂气泡过场、动态歌词字幕与竖排扫光、4K60fps 源视频 SRT 字幕叠加 |
+| **2026-12-22** | **2026 生日特别企划 · 正片** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md#三2026-生日特别企划正片2026-12-22) | 滚屏片尾与粒子汇聚、16mm/35mm 胶片过场与放映机闪回、粒子消散与磨砂气泡过场、动态歌词字幕与竖排扫光、4K60fps 源视频 SRT 字幕叠加、`4:3`/`3:4` 跨平台 4K 封面与分集系列排版 |
 | **2026-12-21** | **线上创意工坊交互导览宣传片（横竖双版 4K60fps）** | [`showcases/2026-12-21-interactive-atelier-promo/`](showcases/2026-12-21-interactive-atelier-promo/README.md) | 真 3D 飞蝶导览与因果涟漪 UI 交互（含点触起转黑胶与古铜金同心圆）、一镜连贯叠牌画廊横竖同源运镜、时间轴纵列涟漪唤醒与零点击飞行中 `2D → 3D` 星海长廊穿梭 |
 | **2026-12-20** | **2026 生日特别企划 · 全片先导预告片** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md#二全片先导预告片2026-12-20) | 2.39:1 宽银幕节拍硬切与三联屏、16:9 预告片封面排版合成 |
 | **2026-12-18** | **2026 生日特别企划 · 应援单曲先导预告片** | [`showcases/2026-12-22-birthday-special/`](showcases/2026-12-22-birthday-special/README.md#一应援单曲先导预告片2026-12-18) | 16:9 全画幅单曲先导预告（光晕叠化 + 时变低通滤波 + 卷积混响留白）、16:9 预告片封面排版合成 |
@@ -60,7 +60,7 @@
 | ![粒子消散与磨砂玻璃气泡过场](showcases/2026-12-22-birthday-special/previews/candle_starlight_transition.gif) | **[粒子消散与磨砂玻璃气泡过场](showcases/2026-12-22-birthday-special/candle_starlight_transition.py)**<br>暖光粒子消散转场 + 半透明磨砂 UI 气泡（含动态频谱波形条）+ 向心缩放汇聚过渡 |
 | ![2.39:1 宽银幕节拍硬切与三联屏模板](showcases/2026-12-22-birthday-special/previews/cinematic_trailer_framework.gif) | **[2.39:1 宽银幕节拍硬切与三联屏模板](showcases/2026-12-22-birthday-special/cinematic_trailer_framework.py)**<br>2.39:1 遮幅（Letterbox）+ 时变低通滤波开场 + 70 BPM 节拍对齐硬切 + 三分屏（Triptych）+ 变形宽银幕水平眩光（Anamorphic Lens Flare）+ 节拍骤停定版字卡 |
 | ![16:9 全画幅单曲先导预告合成模板](showcases/2026-12-22-birthday-special/previews/single_teaser_music_film.gif) | **[16:9 全画幅单曲先导预告合成模板](showcases/2026-12-22-birthday-special/single_teaser_music_film.py)**<br>16:9 超椭圆柔边暗角 + 细线星芒画框 + 光晕叠化（Light-Bloom Cross-Dissolve）+ 时变低通滤波扫频入歌 + 下三分之一书法歌词擦除 + 卷积混响黑场留白（Blackout Pause） |
-| ![16:9 预告片封面与海报排版合成工具](showcases/2026-12-22-birthday-special/previews/poster_cover_composer.jpg) | **[16:9 预告片封面与海报排版合成工具](showcases/2026-12-22-birthday-special/poster_cover_composer.py)**<br>黑场重置与 S 曲线对比度校正 + 定向高斯压暗遮罩（Readability Scrim）+ 可选角落 Telea 修复 + 竖排纵向渐变主标题 + 基线对齐排期与 2×2 平台网格 + 径向暗底 Logo 叠加 |
+| ![跨平台多画幅封面与分集系列海报排版工具](showcases/2026-12-22-birthday-special/previews/poster_cover_composer.jpg) | **[跨平台多画幅封面与分集系列海报排版工具](showcases/2026-12-22-birthday-special/poster_cover_composer.py)**<br>原生 `16:9` / `4:3`（`16:10` 安全带）/ `3:4`（移动端缩略图 `01 \| 章节名` 巨字系列）4K 排版 + 多层拉普拉斯金字塔无痕融合 + S 曲线校正与定向压暗遮罩 + Telea 角标修复 |
 | ![动态歌词字幕与竖排扫光合成](showcases/2026-12-22-birthday-special/previews/cinematic_lyrics_subtitles.gif) | **[动态歌词字幕与竖排扫光合成](showcases/2026-12-22-birthday-special/cinematic_lyrics_subtitles.py)**<br>多配色预设 + 音频能量驱动辉光 + 线性扫光遮罩（Sweep Light）+ 横排 / 竖排双版式字幕渲染 |
 | ![4K60fps 源视频 SRT 字幕叠加引擎](showcases/2026-12-22-birthday-special/previews/srt_video_subtitles.gif) | **[4K60fps 源视频 SRT 字幕叠加引擎](tools/render_srt_subtitles.py)**<br>FFmpeg `-ss` 快寻管道 + 原地 `uint8` ROI 合成 + 预乘 Alpha 斜体错切 + 传统右侧竖排混排 + 透传区间（Passthrough Ranges）防叠字 |
 
@@ -74,7 +74,7 @@
   - `ffmpeg_utils.py`：内置 FFmpeg（无需全局安装）、Intel QSV 硬件加速探测与 `libx264`/`libx265` 自动回退、rawvideo 管道与混音；
   - `media.py`：零 `ffprobe` 视频元数据探测、FFmpeg 快寻抽帧、立体声读写、径向暗角遮罩；
   - `fonts.py`：跨平台字体目录探测（Windows / WSL / Linux + `tools/fonts/`）、逐字缺字防豆腐块回退、纵向渐变艺术字渲染；
-  - `compositing.py` & `cover_wall.py`：缓动曲线、外发光与柔和投影 Sprite、2.5D 视差对焦运镜（`cam_focus`/`cam_blit`）、预乘 Alpha 3D 绕 Y 轴翻牌、局部 ROI 斜向扫光、原地 `uint8` ROI 合成、光学拉焦、RGB 色差、镜头微震与专辑封面墙动态背景；
+  - `compositing.py` & `cover_wall.py`：缓动曲线、外发光与柔和投影 Sprite、2.5D 视差对焦运镜（`cam_focus`/`cam_blit`）、预乘 Alpha 3D 绕 Y 轴翻牌、局部 ROI 斜向扫光、原地 `uint8` ROI 合成、多层拉普拉斯金字塔无痕融合（`laplacian_pyramid_blend`）、光学拉焦、RGB 色差、镜头微震与专辑封面墙动态背景；
   - `spline_rig.py`：240Hz 三次 Hermite 样条轨迹、宏观飞行与局部悬停解耦、$S^1$ 测地角速度限幅姿态滤波、真 3D 铰链双翼引导飞蝶、恒定出生时刻星尘尾迹与局部 ROI 双环触碰涟漪；
   - `audio_dsp.py`：二阶串联时变低通滤波扫频（Filter Sweep）、FFT 脉冲响应卷积混响尾音、低频音高下潜脉冲、上扫渐强音、钢片琴触碰泛音、纸牌翻转擦掠与 3D 走廊多普勒穿梭音效合成；
   - `inpaint.py`：多帧暗场模板逆向合成去角标、局部中值差分亮笔触检测与 Telea 修复。

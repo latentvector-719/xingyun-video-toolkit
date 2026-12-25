@@ -13,14 +13,14 @@
 | # | 模块名称 | 脚本路径 | 技术说明 |
 | :-: | :--- | :--- | :--- |
 | 1 | **16:9 全画幅单曲先导预告合成模板** | [`single_teaser_music_film.py`](single_teaser_music_film.py) | 超椭圆柔边暗角 + 细线星芒画框 + 光晕叠化（Light-Bloom Cross-Dissolve）+ 时变低通滤波入歌 + 卷积混响黑场留白（Blackout Pause） |
-| 2 | **16:9 预告片封面与海报排版合成工具** | [`poster_cover_composer.py`](poster_cover_composer.py) | 黑场 S 曲线校正 + 定向压暗遮罩（Readability Scrim）+ 可选角落 Telea 修复 + 竖排渐变书法标题 + 基线对齐排期 + 2×2 平台网格 |
+| 2 | **跨平台多画幅封面与分集海报排版工具** | [`poster_cover_composer.py`](poster_cover_composer.py) | `16:9` / `4:3` / `3:4` 多画幅排版 + 多层拉普拉斯金字塔融合 + S 曲线校正 + 定向压暗遮罩 + 基线对齐排期 + 2×2 平台网格 |
 
 ### 二、全片先导预告片（2026-12-20）
 
 | # | 模块名称 | 脚本路径 | 技术说明 |
 | :-: | :--- | :--- | :--- |
 | 3 | **2.39:1 宽银幕节拍硬切与三联屏模板** | [`cinematic_trailer_framework.py`](cinematic_trailer_framework.py) | 2.39:1 遮幅（Letterbox）+ 时变低通滤波开场 + 70 BPM 节拍硬切 + 三分屏（Triptych）+ 变形宽银幕水平眩光（Anamorphic Flare）+ 骤停定版字卡 |
-| 4 | **16:9 预告片封面与海报排版合成工具** | [`poster_cover_composer.py`](poster_cover_composer.py) | 透明 Logo 径向暗底衬托（Radial Backing）与投影合成，适用于深色舞台/星空背景海报 |
+| 4 | **跨平台多画幅封面与分集海报排版工具** | [`poster_cover_composer.py`](poster_cover_composer.py) | 透明 Logo 径向暗底衬托（Radial Backing）与投影合成，适用于深色舞台/星空背景海报 |
 
 ### 三、2026 生日特别企划正片（2026-12-22）
 
@@ -31,6 +31,7 @@
 | 7 | **粒子消散与磨砂玻璃气泡过场** | [`candle_starlight_transition.py`](candle_starlight_transition.py) | 暖光粒子消散转场 + 半透明磨砂 UI 气泡（含动态频谱波形条）+ 向心缩放汇聚过渡 |
 | 8 | **动态歌词字幕与竖排扫光合成** | [`cinematic_lyrics_subtitles.py`](cinematic_lyrics_subtitles.py) | 多配色预设 + 音频能量驱动辉光 + 线性扫光遮罩（Sweep Light）+ 横排 / 竖排双版式字幕 |
 | 9 | **4K60fps 源视频 SRT 字幕叠加引擎** | [`render_srt_subtitles.py`](../../tools/render_srt_subtitles.py) | FFmpeg `-ss` 快寻管道 + 原地 `uint8` ROI 合成 + 预乘 Alpha 斜体错切 + 传统右侧竖排混排 + 透传不叠字区间（Passthrough Ranges） |
+| 10 | **`4:3` / `3:4` 跨平台正片与分集系列封面** | [`poster_cover_composer.py`](poster_cover_composer.py) | 4K `4:3`（兼容 B站 `16:10` 安全带）与 `3:4`（抖音/小红书安全区 + `01 \| 章节名` 移动端缩略图大字系列）+ 拉普拉斯金字塔云层融合 |
 
 ---
 
@@ -119,16 +120,18 @@
 
 ---
 
-### 7. 16:9 预告片封面与海报排版合成工具（`poster_cover_composer.py`）
-![16:9 预告片封面与海报排版合成工具](previews/poster_cover_composer.jpg)
+### 7. 跨平台多画幅封面与分集系列海报排版工具（`poster_cover_composer.py`）
+![跨平台多画幅封面与分集系列海报排版工具](previews/poster_cover_composer.jpg)
 
 ```bash
-# 无外部底图直接生成程序化舞台光效封面示例（支持 starlight_blue / rose_warm 主题）
-.venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --theme starlight_blue --logo assets/logo-dark.png -o /tmp/cover_demo.png
+# 无外部底图试跑 16:9 预告封面 / 4:3 横版封面 / 3:4 移动端大字分集系列封面
+.venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --aspect 16:9 --logo assets/logo-dark.png -o /tmp/cover_16x9.png
+.venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --aspect 4:3 --logo assets/logo-dark.png -o /tmp/cover_4x3.png
+.venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --aspect 3:4 --chapter-num 01 --chapter-title 序曲开篇 --logo assets/logo-dark.png -o /tmp/cover_3x4_ch1.png
 
-# 导出 JSON 自定义标题、排期与 2x2 平台网格，并支持真实底图与角落水印修复（--clean-corner-wm）
+# 导出 JSON 自定义文案，并支持真实底图拉普拉斯金字塔融合延展与角落水印修复（--clean-corner-wm）
 .venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --init-config my_cover.json
-.venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --config my_cover.json --bg-image stage.jpg --logo logo.png -o cover.png --out-jpg cover.jpg
+.venv/bin/python showcases/2026-12-22-birthday-special/poster_cover_composer.py --config my_cover.json --aspect 3:4 --bg-image stage.jpg --logo logo.png -o cover.png --out-jpg cover.jpg
 ```
 
 ---

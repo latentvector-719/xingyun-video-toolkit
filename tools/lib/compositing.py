@@ -433,3 +433,45 @@ def apply_diagonal_sheen_roi(
     band = (band * edge)[..., None]
     col = np.array(color, dtype=np.float32)[None, None, :]
     frame[y0:y1, x0:x1] = np.clip(frame[y0:y1, x0:x1] + col * band, 0.0, 255.0)
+
+
+def laplacian_pyramid_blend(
+    bg: np.ndarray,
+    fg: np.ndarray,
+    mask: np.ndarray,
+    levels: int = 6,
+) -> np.ndarray:
+    """Burt-Adelson 多层拉普拉斯金字塔多频段无痕融合（返回与输入同尺寸的 float32 数组）。
+
+    低频层实现大跨度光影与色温平滑过渡（消除硬拼缝/折痕），高频层保留前景纹理（云层、发丝、羽绒）清晰锐度。
+    """
+    h, w = bg.shape[:2]
+    lv_max = max(1, int(levels))
+    mult = 1 << lv_max
+    pad_h = (mult - (h % mult)) % mult
+    pad_w = (mult - (w % mult)) % mult
+    m2d = mask[..., 0] if mask.ndim == 3 else mask
+    if pad_h > 0 or pad_w > 0:
+        bg_p = cv2.copyMakeBorder(bg, 0, pad_h, 0, pad_w, cv2.BORDER_REPLICATE)
+        fg_p = cv2.copyMakeBorder(fg, 0, pad_h, 0, pad_w, cv2.BORDER_REPLICATE)
+        m_p = cv2.copyMakeBorder(m2d, 0, pad_h, 0, pad_w, cv2.BORDER_REPLICATE)
+    else:
+        bg_p, fg_p, m_p = bg, fg, m2d
+
+    g_bg = [bg_p.astype(np.float32)]
+    g_fg = [fg_p.astype(np.float32)]
+    g_m = [np.clip(m_p.astype(np.float32), 0.0, 1.0)]
+    for _ in range(lv_max):
+        g_bg.append(cv2.pyrDown(g_bg[-1]))
+        g_fg.append(cv2.pyrDown(g_fg[-1]))
+        g_m.append(cv2.pyrDown(g_m[-1]))
+
+    cur = g_bg[lv_max] * (1.0 - g_m[lv_max][..., None]) + g_fg[lv_max] * g_m[lv_max][..., None]
+    for lv in range(lv_max - 1, -1, -1):
+        sz = (g_bg[lv].shape[1], g_bg[lv].shape[0])
+        lap_bg = g_bg[lv] - cv2.pyrUp(g_bg[lv + 1], dstsize=sz)
+        lap_fg = g_fg[lv] - cv2.pyrUp(g_fg[lv + 1], dstsize=sz)
+        w_lv = g_m[lv][..., None]
+        cur = cv2.pyrUp(cur, dstsize=sz) + lap_bg * (1.0 - w_lv) + lap_fg * w_lv
+
+    return cur[:h, :w, :]
